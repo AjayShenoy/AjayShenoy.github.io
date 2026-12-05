@@ -20,7 +20,7 @@
       <p id="instNote" hidden>Please use the same email address when you pay your remaining instalments.</p>
       <p id="pid" hidden>Your payment ID: <strong></strong></p>
       <p>Questions? Email <a href="mailto:ajay@beyondvectors.com">ajay@beyondvectors.com</a>.</p>
-      <a class="btn" href="../">Back to beyondvectors.com</a>
+      <a class="btn" id="home" href="../">Back to beyondvectors.com</a>
     </div>
   </main>
   <footer class="legal"><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms &amp; Conditions</a><a href="../refund.html">Refund Policy</a></footer>
@@ -30,6 +30,12 @@
     // Instalments: inst=first is the first payment (enrolled now); inst=next is a later one (already enrolled)
     const inst = new URLSearchParams(location.search).get('inst');
     if (inst === 'first') document.getElementById('instNote').hidden = false;
+    // Recordings (AGNT4ENTSPC codes): access is on courses.beyondvectors.com
+    if (new URLSearchParams(location.search).get('rec') === '1') {
+      document.getElementById('enrolled').innerHTML = 'You now have the <strong>recorded sessions</strong> of <strong>Building AI Agents for Enterprise</strong> (October 2026 cohort).';
+      document.getElementById('next').innerHTML = 'Watch them at <a href="https://courses.beyondvectors.com">courses.beyondvectors.com</a>: log in with the email address you paid with and we\'ll send you a secure login link. A confirmation email with these details is on its way.';
+      const home = document.getElementById('home'); home.href = 'https://courses.beyondvectors.com'; home.textContent = 'Go to courses.beyondvectors.com';
+    }
     if (inst === 'next') {
       document.getElementById('sub').textContent = 'Instalment received';
       document.getElementById('enrolled').innerHTML = "We've added this instalment to your enrolment in <strong>Building AI Agents for Enterprise</strong>.";

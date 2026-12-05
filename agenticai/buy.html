@@ -17,7 +17,7 @@
       <h1>Enroll in the course</h1>
       <p class="sub">Enter your details. We'll send your cohort joining details to this email.</p>
       <div class="price">
-        <span class="what"><b>Building AI Agents for Enterprise</b>December 2026 cohort · starts 12th December</span>
+        <span class="what"><b>Building AI Agents for Enterprise</b><span id="what">December 2026 cohort · starts 12th December</span></span>
         <span class="amt"><s id="was" hidden>₹50,000</s><strong id="amt">₹50,000</strong></span>
       </div>
       <form id="form" novalidate>
@@ -55,7 +55,8 @@
     const $ = id => document.getElementById(id);
     const form = $('form'), btn = $('btn'), msg = $('msg'), amt = $('amt'), was = $('was'), couponMsg = $('couponMsg'), applyBtn = $('apply');
     const f = { name: $('name'), email: $('email'), phone: $('phone'), coupon: $('coupon') };
-    const agreeRow = $('agreeRow'), agree = $('agree');
+    const agreeRow = $('agreeRow'), agree = $('agree'), what = $('what'), sub = document.querySelector('.sub');
+    const LIVE_WHAT = what.textContent, LIVE_SUB = sub.textContent;
     const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 
     try { const c = JSON.parse(sessionStorage.getItem('aai_contact') || '{}'); f.email.value = c.email || ''; f.phone.value = c.phone || ''; } catch {}
@@ -64,9 +65,15 @@
     const setCouponMsg = (t, ok) => { couponMsg.textContent = t; couponMsg.className = t ? (ok ? 'ok' : 'err') : ''; };
     // The agreement box is shown only when the server says this email hasn't paid an instalment before
     const hideAgree = () => { agreeRow.hidden = true; agree.checked = false; btn.disabled = false; };
-    const showPrice = (finalInr, pct, instalment) => {
-      hideAgree();
-      if (instalment) { was.hidden = true; amt.textContent = inr(finalInr); setCouponMsg('Instalment payment of ' + inr(finalInr) + '. Please use the same email address for every instalment.', true); }
+    // Recording codes (AGNT4ENTSPC…) buy the Oct 2026 cohort's recorded sessions, watched on courses.beyondvectors.com
+    const showRecording = on => {
+      what.textContent = on ? 'Recorded sessions · October 2026 cohort' : LIVE_WHAT;
+      sub.textContent = on ? "Enter your details. You'll watch the recordings on courses.beyondvectors.com, logging in with this email." : LIVE_SUB;
+    };
+    const showPrice = (finalInr, pct, instalment, recording) => {
+      hideAgree(); showRecording(!!recording);
+      if (recording) { was.hidden = false; amt.textContent = inr(finalInr); setCouponMsg('Recorded sessions of the October 2026 cohort, ' + pct + '% off. You pay ' + inr(finalInr) + '.', true); }
+      else if (instalment) { was.hidden = true; amt.textContent = inr(finalInr); setCouponMsg('Instalment payment of ' + inr(finalInr) + '. Please use the same email address for every instalment.', true); }
       else if (pct) { was.hidden = false; amt.textContent = inr(finalInr); setCouponMsg(pct + '% off applied. You pay ' + inr(finalInr) + '.', true); }
       else { was.hidden = true; amt.textContent = inr(FULL); }
     };
@@ -80,7 +87,7 @@
         const r = await fetch(API + '/coupon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
         const d = await r.json();
         if (!r.ok) { showPrice(); setCouponMsg(d.message || 'This coupon code is not valid.', false); }
-        else showPrice(d.finalInr, d.percentOff, d.instalment);
+        else showPrice(d.finalInr, d.percentOff, d.instalment, d.recording);
       } catch { setCouponMsg('Could not check the coupon. Please try again.', false); }
       applyBtn.disabled = false;
     }
@@ -124,14 +131,14 @@
 
       const rzp = new Razorpay({
         key: order.keyId, amount: order.amount, currency: order.currency, order_id: order.orderId,
-        name: 'Beyond Vectors', description: 'Building AI Agents for Enterprise' + (order.buyer.instalment ? ' (instalment)' : ''),
+        name: 'Beyond Vectors', description: 'Building AI Agents for Enterprise' + (order.buyer.recording ? ' (recorded sessions)' : order.buyer.instalment ? ' (instalment)' : ''),
         prefill: { name: order.buyer.name, email: order.buyer.email, contact: order.buyer.phone },
         // Copied onto the payment (order notes aren't) for the payments Apps Script, which reads notes.name
-        notes: { name: order.buyer.name, course: 'AGENTICAI', coupon: order.buyer.coupon || '', source: 'beyondvectors.com' },
+        notes: { name: order.buyer.name, course: 'AGENTICAI', coupon: order.buyer.coupon || '', source: 'beyondvectors.com', ...(order.buyer.recording ? { type: 'recording' } : {}) },
         theme: { color: '#2d4fd8' },
         handler: async resp => {
           setBusy(true, 'Confirming payment…');
-          const done = 'thank-you.html?payment=' + encodeURIComponent(resp.razorpay_payment_id) + (order.buyer.instalment ? '&inst=' + order.buyer.instalment : '');
+          const done = 'thank-you.html?payment=' + encodeURIComponent(resp.razorpay_payment_id) + (order.buyer.recording ? '&rec=1' : order.buyer.instalment ? '&inst=' + order.buyer.instalment : '');
           try {
             const r = await fetch(API + '/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resp) });
             const d = await r.json();
