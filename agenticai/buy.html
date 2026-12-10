@@ -50,8 +50,8 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script>
     const API = 'https://courses.beyondvectors.com/api/agenticai';
-    // Off until the /order endpoint saves a "source" field. The payment notes below carry it either way.
-    const SEND_SOURCE = false;
+    // Send which ad the person came from (src_last, src_first, src_first_seen, li_click). The server saves it since 10 Dec 2026
+    const SEND_SOURCE = true;
     // Display only: the server works out the real price from the coupon
     const FULL = 50000, DEFAULT_CODE = 'AGNT4ENT20', DEFAULT_PCT = 20;
     const $ = id => document.getElementById(id);

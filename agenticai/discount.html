@@ -32,8 +32,8 @@
   <footer class="legal"><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms &amp; Conditions</a><a href="../refund.html">Refund Policy</a></footer>
   <script>
     const API = 'https://courses.beyondvectors.com/api/agenticai';
-    // Off until the /lead endpoint saves a "source" field (which ad the person came from). Then set to true.
-    const SEND_SOURCE = false;
+    // Send which ad the person came from (src_last, src_first, src_first_seen, li_click). The server saves it since 10 Dec 2026
+    const SEND_SOURCE = true;
     const form = document.getElementById('form'), btn = document.getElementById('btn'), msg = document.getElementById('msg');
     const email = document.getElementById('email'), phone = document.getElementById('phone');
     try { const saved = JSON.parse(sessionStorage.getItem('aai_contact') || '{}'); email.value = saved.email || ''; phone.value = saved.phone || ''; } catch {}
