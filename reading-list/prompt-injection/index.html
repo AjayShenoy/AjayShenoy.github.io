@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why a strong system prompt does not stop prompt injection: 10 papers | Beyond Vectors</title>
+  <meta name="description" content="Ten papers on prompt injection and jailbreaks: how the attacks work, why models follow an attacker&#x27;s text over the developer&#x27;s, how defenses get broken, and how to design agents that hold up." />
+  <link rel="canonical" href="https://beyondvectors.com/reading-list/prompt-injection" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beyondvectors.com/reading-list/prompt-injection" />
+  <meta property="og:title" content="Why a strong system prompt does not stop prompt injection: 10 papers" />
+  <meta property="og:description" content="Direct and indirect prompt injection, jailbreaks, adaptive attacks and secure-by-design agents: ten papers, each in a paragraph." />
+  <meta property="og:image" content="https://beyondvectors.com/og-image.jpg" />
+  <meta property="og:site_name" content="Beyond Vectors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/reading-list/style.css" />
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="/"><img src="/logo.jpeg" alt="Beyond Vectors" /></a>
+  <nav><a href="/reading-list/">Reading lists</a><a href="/webinars">Webinars</a></nav>
+</div></div>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker">Reading list · Prompt injection and jailbreaks</p>
+    <h1>Why a strong system prompt does not stop prompt injection</h1>
+    <p class="lede">It is tempting to treat prompt injection as a wording problem: write a firmer system prompt and the model will ignore anything else. These ten papers show why that does not hold. Models often give your instructions no more weight than an attacker's text, attacks arrive through data your app retrieves, and defenses that look solid fall to attackers who adapt. The last two show what a design-level defense looks like.</p>
+    <nav class="toc" aria-label="Papers in this list">
+      <ol>
+        <li><a href="#1">Ignore Previous Prompt</a></li>
+        <li><a href="#2">Not what you've signed up for</a></li>
+        <li><a href="#3">Prompt injection against real apps (HouYi)</a></li>
+        <li><a href="#4">The Instruction Hierarchy</a></li>
+        <li><a href="#5">Jailbroken</a></li>
+        <li><a href="#6">Universal and Transferable Adversarial Attacks</a></li>
+        <li><a href="#7">The Attacker Moves Second</a></li>
+        <li><a href="#8">AgentDojo</a></li>
+        <li><a href="#9">Defeating Prompt Injections by Design (CaMeL)</a></li>
+        <li><a href="#10">Design Patterns for Securing LLM Agents</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2 class="group">Your instructions are just more text</h2>
+
+  <section class="item" id="1">
+    <h3><span class="n">1</span>Ignore Previous Prompt: Attack Techniques For Language Models</h3>
+    <p>An early systematic study of how user input can subvert a model inside a customer-facing application. The authors build PromptInject, a framework for composing adversarial prompts iteratively, and test it on GPT-3, which they call the most widely deployed language model in production at the time.</p>
+    <p>They define two attacks. Goal hijacking turns the original goal of a prompt into a new goal of printing a target phrase. Prompt leaking turns it into printing part or all of the original prompt, which lets someone copy the prompt an application is built on. Both worked with simple handcrafted inputs, and the paper warns that even low-aptitude but ill-intentioned users can exploit GPT-3's stochastic nature, creating long-tail risks.</p>
+    <a class="go" href="https://arxiv.org/abs/2211.09527" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2211.09527</span>
+  </section>
+
+  <section class="item" id="2">
+    <h3><span class="n">2</span>Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</h3>
+    <p>Up to this paper, it had been assumed that the user is the one prompting the model. The authors ask: what if it is not the user prompting? LLM-integrated applications blur the line between data and instructions, so an attacker can plant prompts in data the application is likely to retrieve, and exploit it remotely with no direct interface to the model. They call this indirect prompt injection.</p>
+    <p>They build a taxonomy of impacts from a computer security perspective, including data theft, worming and information ecosystem contamination, and demonstrate the attacks on Bing's GPT-4 powered Chat and on code-completion engines. Processing retrieved prompts can act as arbitrary code execution, manipulate what the application does, and control whether and how other APIs are called. Effective mitigations were lacking at the time.</p>
+    <a class="go" href="https://arxiv.org/abs/2302.12173" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2302.12173</span>
+  </section>
+
+  <section class="item" id="3">
+    <h3><span class="n">3</span>Prompt Injection attack against LLM-integrated Applications</h3>
+    <p>This study takes prompt injection to real products. The authors first analyse ten commercial applications to see where existing attack strategies fall short in practice. Then they build HouYi, a black-box attack modelled on traditional web injection attacks, in three parts: a pre-constructed prompt that blends in, an injection prompt that induces a context partition, and a malicious payload.</p>
+    <p>Deployed on <span class="figure">36</span> real LLM-integrated applications, it found <span class="figure">31</span> susceptible to prompt injection, and <span class="figure">10</span> vendors validated the findings, including Notion. The outcomes included unrestricted arbitrary use of the underlying LLM and simple theft of the application's own prompt.</p>
+    <a class="go" href="https://arxiv.org/abs/2306.05499" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2306.05499</span>
+  </section>
+
+  <section class="item" id="4">
+    <h3><span class="n">4</span>The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions</h3>
+    <p>Prompt injections, jailbreaks and similar attacks all let an adversary overwrite a model's original instructions with their own. The authors argue that one of the primary vulnerabilities behind them is that LLMs often treat a system prompt, written by the application developer, as the same priority as text from untrusted users and third parties.</p>
+    <p>Their fix is an explicit instruction hierarchy that defines how a model should behave when instructions of different priorities conflict, plus a data generation method that teaches the model to selectively ignore lower-privileged instructions. Applied to GPT-3.5, it drastically increased robustness, including against attack types not seen in training, while imposing minimal degradation on standard capabilities. The fix is trained into the model, not written into the prompt.</p>
+    <a class="go" href="https://arxiv.org/abs/2404.13208" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2404.13208</span>
+  </section>
+
+  <h2 class="group">Why safety training is not enough</h2>
+
+  <section class="item" id="5">
+    <h3><span class="n">5</span>Jailbroken: How Does LLM Safety Training Fail?</h3>
+    <p>Models trained for safety still get jailbroken. This paper asks why, and proposes two failure modes of safety training. Competing objectives: the model's capabilities and its safety goals conflict. Mismatched generalization: safety training fails to generalize to a domain where the capability exists.</p>
+    <p>The authors use these two failure modes to design new jailbreaks and test GPT-4 and Claude v1.3 against existing and new attacks. The new attacks succeeded on every prompt in a collection of unsafe requests from the models' red-teaming evaluation sets, and beat existing ad hoc jailbreaks. They argue for safety-capability parity, meaning safety mechanisms as sophisticated as the model, and against the idea that scaling alone will fix these failures.</p>
+    <a class="go" href="https://arxiv.org/abs/2307.02483" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2307.02483</span>
+  </section>
+
+  <section class="item" id="6">
+    <h3><span class="n">6</span>Universal and Transferable Adversarial Attacks on Aligned Language Models</h3>
+    <p>Earlier jailbreaks needed human ingenuity and were brittle. This paper automates them. It searches for a suffix that, attached to a request for objectionable content, maximises the chance the model starts with an affirmative response instead of refusing. The search combines greedy and gradient-based techniques.</p>
+    <p>The surprise is transfer. A suffix trained on multiple prompts and on open models (Vicuna-7B and 13B) induced objectionable content in the public interfaces of ChatGPT, Bard and Claude, and in open models such as LLaMA-2-Chat, Pythia and Falcon. The attack was built without access to those models' weights.</p>
+    <a class="go" href="https://arxiv.org/abs/2307.15043" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2307.15043</span>
+  </section>
+
+  <h2 class="group">Defenses that look solid until tested</h2>
+
+  <section class="item" id="7">
+    <h3><span class="n">7</span>The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections</h3>
+    <p>How should a defense be evaluated? Most defenses against jailbreaks and prompt injections are tested against a static set of known attack strings, or against computationally weak optimisation methods that were not designed with the defense in mind. The authors argue this is flawed: a real attacker adapts to the defense and spends considerable resources doing it.</p>
+    <p>By systematically tuning and scaling general techniques (gradient descent, reinforcement learning, random search and human-guided exploration), they bypass <span class="figure">12</span> recent defenses built on a diverse set of techniques, with attack success rates <span class="figure">above 90%</span> for most. The majority of those defenses had originally reported near-zero attack success. A defense's reported number describes the attacks it was tested against, not an attacker who adapts.</p>
+    <a class="go" href="https://arxiv.org/abs/2510.09023" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2510.09023</span>
+  </section>
+
+  <section class="item" id="8">
+    <h3><span class="n">8</span>AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</h3>
+    <p>An agent that calls tools reads whatever those tools return, and that data can hijack it into executing malicious tasks. AgentDojo is an evaluation framework for exactly this: agents that execute tools over untrusted data.</p>
+    <p>It is built as an extensible environment rather than a static test suite, so new tasks, defenses and adaptive attacks can be added as the field moves. It ships with <span class="figure">97</span> realistic tasks, such as managing an email client, navigating an e-banking website or making travel bookings, and <span class="figure">629</span> security test cases. The authors find it hard for both sides: state-of-the-art LLMs fail at many tasks even with no attack, and existing attacks break some security properties but not all. Item 9 reports its results on it.</p>
+    <a class="go" href="https://arxiv.org/abs/2406.13352" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2406.13352</span>
+  </section>
+
+  <h2 class="group">Defend by design</h2>
+
+  <section class="item" id="9">
+    <h3><span class="n">9</span>Defeating Prompt Injections by Design</h3>
+    <p>Item 4 changes the model. CaMeL leaves the model as it is and puts a protective system layer around it, designed to keep the system secure even when the underlying model is susceptible to attacks. It extracts the control and data flows from the trusted user query up front, so untrusted data the LLM retrieves later can never change the program flow.</p>
+    <p>It also uses capabilities to stop private data leaving through unauthorised data flows, enforcing security policies whenever a tool is called. In AgentDojo (item 8) it solved <span class="figure">77%</span> of tasks with provable security, against <span class="figure">84%</span> for an undefended system. The gap is what that security cost in solved tasks.</p>
+    <a class="go" href="https://arxiv.org/abs/2503.18813" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2503.18813</span>
+  </section>
+
+  <section class="item" id="10">
+    <h3><span class="n">10</span>Design Patterns for Securing LLM Agents against Prompt Injections</h3>
+    <p>Prompt injection is most dangerous when an agent has tool access or handles sensitive information. This paper proposes principled design patterns for building agents with provable resistance to prompt injection, and analyses the trade-off each one makes between utility and security.</p>
+    <p>The paper describes six patterns that each keep some isolation between untrusted data and the agent's control flow: action-selector, plan-then-execute, LLM map-reduce, dual LLM, code-then-execute and context-minimization. Case studies then apply them to agents such as an OS assistant, a SQL agent, an email and calendar assistant and a customer service chatbot. Where item 9 is one system, this is a menu you can choose from.</p>
+    <a class="go" href="https://arxiv.org/abs/2506.08837" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2506.08837</span>
+  </section>
+
+  <div class="takeaway">
+    <p><strong>Read 4 and 9 together.</strong> Item 4 finds that models often give the system prompt the same priority as untrusted text, and trains GPT-3.5 to rank instructions by privilege. Item 9 assumes the model can still be fooled, and keeps untrusted data out of the control flow so it cannot steer what the agent does. Neither fix is a better-worded system prompt: one changes the model, the other changes the system around it.</p>
+  </div>
+
+  <div class="cta">
+    <p>We cover prompt injection and jailbreaking in our live cohort, <strong>Building AI Agents for Enterprise</strong>, along with defensive prompting, input and output guardrails, PII masking, and NeMo Guardrails with Colang.</p>
+    <a class="btn" href="/">See the course</a><a class="btn ghost" href="/webinars">Upcoming webinars</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Beyond Vectors · Figures are quoted from each paper's abstract; item 10's six patterns are listed in section 3 of the paper. · <a href="/reading-list/">More reading lists</a></div></footer>
+</body>
+</html>

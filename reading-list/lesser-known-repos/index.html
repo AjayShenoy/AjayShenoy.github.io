@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 lesser-known repos for AI/ML folks that are absolute gold | Beyond Vectors</title>
+  <meta name="description" content="Eight small, useful open-source repos for people building with AI: sandboxing, text repair, PII masking, experiment tracking, lazy model mounts, semantic grep and agent session review." />
+  <link rel="canonical" href="https://beyondvectors.com/reading-list/lesser-known-repos" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beyondvectors.com/reading-list/lesser-known-repos" />
+  <meta property="og:title" content="8 lesser-known repos for AI/ML folks that are absolute gold" />
+  <meta property="og:description" content="Sandboxing, text repair, PII masking, experiment tracking, lazy model mounts, semantic grep and agent session review: eight repos, each in a paragraph." />
+  <meta property="og:image" content="https://beyondvectors.com/og-image.jpg" />
+  <meta property="og:site_name" content="Beyond Vectors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/reading-list/style.css" />
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="/"><img src="/logo.jpeg" alt="Beyond Vectors" /></a>
+  <nav><a href="/reading-list/">Reading lists</a><a href="/webinars">Webinars</a></nav>
+</div></div>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker">Reading list · Lesser-known repos</p>
+    <h1>8 lesser-known repos for AI/ML folks</h1>
+    <p class="lede">None of these has the star count of the famous frameworks, and four of them have under 1,000 stars each. They are the small tools that save an afternoon: they sandbox an agent, clean a corpus, mask PII, track an experiment, or show you what your agent actually did. Here is what each one does and when you would reach for it.</p>
+    <nav class="toc" aria-label="Repos in this list">
+      <ol>
+        <li><a href="#1">sandbox-runtime</a></li>
+        <li><a href="#2">ftfy</a></li>
+        <li><a href="#3">Privacy Filter</a></li>
+        <li><a href="#4">trackio</a></li>
+        <li><a href="#5">hf-mount</a></li>
+        <li><a href="#6">jina-grep-cli</a></li>
+        <li><a href="#7">agent-trace</a></li>
+        <li><a href="#8">context-viewer</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2 class="group">Keep agents and data safe</h2>
+
+  <section class="item" id="1">
+    <h3><span class="n">1</span>sandbox-runtime (Anthropic Sandbox Runtime)</h3>
+    <p>A lightweight tool that enforces filesystem and network restrictions on any process at the OS level, without a container. It uses the operating system's own sandboxing (sandbox-exec on macOS, bubblewrap on Linux, a dedicated local user account on Windows) plus proxy-based network filtering. The design is secure by default: a process starts with minimal access and you open only the holes you need, such as one allowed domain or one readable folder.</p>
+    <p>The README's examples include blocking a read of ~/.ssh/id_rsa and wrapping a local filesystem MCP server so it only gets the access you grant. It was built for Claude Code and is labelled a beta research preview, so APIs and config formats may still change.</p>
+    <a class="go" href="https://github.com/anthropics/sandbox-runtime" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 7.6k ⭐</span>
+  </section>
+
+  <section class="item" id="2">
+    <h3><span class="n">2</span>ftfy: fixes text for you</h3>
+    <p>Mojibake is what you get when text encoded as UTF-8 is decoded as something else: an apostrophe becomes a string of accented junk. ftfy detects those patterns and recovers the original text, even when several layers of the mix-up are stacked on top of each other or curly quotes were applied on top. It also decodes HTML entities that turn up outside HTML.</p>
+    <p>Its stated goal is avoiding false positives: it should never change text that was decoded correctly. Run it once over a scraped or exported corpus before you chunk and embed it, so the garbage never reaches your index.</p>
+    <a class="go" href="https://github.com/rspeer/python-ftfy" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 4.1k ⭐</span>
+  </section>
+
+  <section class="item" id="3">
+    <h3><span class="n">3</span>OpenAI Privacy Filter</h3>
+    <p>A small model for finding and masking personally identifiable information in text, meant for teams that need to run it on their own machines. It has <span class="figure">1.5B parameters, 50M of them active</span>, and runs in a browser or on a laptop. Instead of generating text, it labels the whole input in a single forward pass across eight categories, from names, emails and phone numbers to account numbers and secrets, with a 128,000-token context.</p>
+    <p>The repo ships a CLI that redacts a string, a file or piped input, evaluates on your labelled data and fine-tunes. The model card is upfront about limits: it is primarily English, and performance may drop on non-English text and non-Latin scripts. Test it on your own data before you trust it with Indian names and addresses.</p>
+    <a class="go" href="https://github.com/openai/privacy-filter" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 2.8k ⭐</span>
+  </section>
+
+  <h2 class="group">Experiments and models</h2>
+
+  <section class="item" id="4">
+    <h3><span class="n">4</span>trackio</h3>
+    <p>A free, local-first experiment tracker from Hugging Face. It is API-compatible with wandb.init, wandb.log and wandb.finish, so importing trackio as wandb keeps your existing logging code working. Logs go into a local SQLite database, with an option to freeze them to Parquet, and a dashboard runs locally; you can also log to a free Hugging Face Space to share runs.</p>
+    <p>What makes it different is the CLI: list, get and read-only SQL queries over your runs, so an agent running experiments can log its own metrics and then query them. Reach for it when you want tracking without an account or a hosted service.</p>
+    <a class="go" href="https://github.com/gradio-app/trackio" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 1.8k ⭐</span>
+  </section>
+
+  <section class="item" id="5">
+    <h3><span class="n">5</span>hf-mount</h3>
+    <p>Mounts Hugging Face Buckets and any model or dataset repo as a local folder. Files are fetched lazily on first read, so <span class="figure">only the bytes your code actually touches</span> ever cross the network. Point from_pretrained at the mounted folder and the model reads on demand, with no download step first.</p>
+    <p>There are two backends. NFS is the recommended one: it needs no root and no kernel extension. FUSE integrates more tightly but needs root, or macFUSE on macOS. Model and dataset repos mount read-only. It is useful when you want to try a large checkpoint, or let an agent browse a dataset with ls and grep, without copying it all to disk first.</p>
+    <a class="go" href="https://github.com/huggingface/hf-mount" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 840 ⭐</span>
+  </section>
+
+  <h2 class="group">Search and inspect agent work</h2>
+
+  <section class="item" id="6">
+    <h3><span class="n">6</span>jina-grep-cli</h3>
+    <p>Semantic grep that runs locally on Apple Silicon through MLX, using Jina's embedding models. You can pipe ordinary grep output into it to rerank the matches by meaning, search files directly with a natural-language query, classify text zero-shot, or search code with Jina's code embedding models.</p>
+    <p>It can load the model per query or keep a persistent server, in which case a query takes <span class="figure">about 10ms</span>. It is handy when an agent, or you, is stuck between exact grep (too literal) and a full vector database (too much setup). The limit is in the requirements: Python 3.10+ and an Apple Silicon Mac.</p>
+    <a class="go" href="https://github.com/jina-ai/jina-grep-cli" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 250 ⭐</span>
+  </section>
+
+  <section class="item" id="7">
+    <h3><span class="n">7</span>agent-trace (agent-strace)</h3>
+    <p>Records a coding agent's session as local files through hooks, with secrets redacted, then reads that recording when the pull request comes in. It works with Claude Code, Codex, Copilot, Cursor, Gemini CLI and OpenCode. replay shows the session in order, health shows what the capture missed, and review posts findings on the PR: was there a prompt asking for the change, were the written files ones that were asked for or read, did tests run, did a human approve.</p>
+    <p>No LLM is involved in the grading. It checks the session, not the code, so it cannot tell you the code is right. The README calls it experimental and says not to treat it as a production security boundary.</p>
+    <a class="go" href="https://github.com/Siddhant-K-code/agent-trace" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 140 ⭐</span>
+  </section>
+
+  <section class="item" id="8">
+    <h3><span class="n">8</span>context-viewer</h3>
+    <p>Observability for the context window. It turns conversation logs, agent transcripts, API traces and long prompts into token-level and component-level breakdowns: what is in the context, how much space each part takes, and how that changes across runs. There is a hosted browser app, and a CLI (context-lens) meant to be driven by a coding agent that picks the breakdown to answer your question.</p>
+    <p>When an agent gets worse as a conversation grows, the usual cause is what filled the window: tool outputs, repeated instructions, old turns. This shows you that before you start changing prompts. It received an Industry Spotlight Award at ACM CAIS 2026.</p>
+    <a class="go" href="https://github.com/nilenso/context-viewer" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 91 ⭐</span>
+  </section>
+
+  <div class="takeaway">
+    <p><strong>Read 5 to 8 together.</strong> They have 1,321 stars between them, fewer than the first repo on this list. Yet they answer questions people ask all the time: how do I use a model without downloading it, how do I search code by meaning, what did my agent actually do, and what is in my context. Popularity lags usefulness, sometimes by years.</p>
+  </div>
+
+  <div class="cta">
+    <p>We cover the agent harness, tool sandboxing, context construction, traces and spans, and tokens and BPE in our live cohort, <strong>Building AI Agents for Enterprise</strong>.</p>
+    <a class="btn" href="/">See the course</a><a class="btn ghost" href="/webinars">Upcoming webinars</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Beyond Vectors · Star counts fetched on 18 Dec 2026; descriptions from each project's README. · <a href="/reading-list/">More reading lists</a></div></footer>
+</body>
+</html>

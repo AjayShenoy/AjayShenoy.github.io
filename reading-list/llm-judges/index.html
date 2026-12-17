@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM-as-a-judge: 10 papers to read before you trust one | Beyond Vectors</title>
+  <meta name="description" content="Ten papers on using an LLM to grade another LLM&#x27;s outputs: how well judges agree with people, the biases that skew them, how to validate one, and better ways to judge." />
+  <link rel="canonical" href="https://beyondvectors.com/reading-list/llm-judges" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beyondvectors.com/reading-list/llm-judges" />
+  <meta property="og:title" content="LLM-as-a-judge: 10 papers to read before you trust one" />
+  <meta property="og:description" content="Agreement with humans, position and self-preference bias, judge validation, juries and binary questions: ten papers on LLM judges, each in a paragraph." />
+  <meta property="og:image" content="https://beyondvectors.com/og-image.jpg" />
+  <meta property="og:site_name" content="Beyond Vectors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/reading-list/style.css" />
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="/"><img src="/logo.jpeg" alt="Beyond Vectors" /></a>
+  <nav><a href="/reading-list/">Reading lists</a><a href="/webinars">Webinars</a></nav>
+</div></div>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker">Reading list · LLM-as-a-judge</p>
+    <h1>LLM judges: 10 papers to read before you trust one</h1>
+    <p class="lede">Using an LLM to grade another LLM's outputs is fast and cheap, and it is how a lot of evals get scored. These ten papers show when a judge agrees with people, where it quietly goes wrong, and how to check one before you trust its scores. Each is explained in a paragraph or two.</p>
+    <nav class="toc" aria-label="Papers in this list">
+      <ol>
+        <li><a href="#1">MT-Bench and Chatbot Arena</a></li>
+        <li><a href="#2">G-Eval</a></li>
+        <li><a href="#3">Large Language Models are not Fair Evaluators</a></li>
+        <li><a href="#4">LLM Evaluators Favor Their Own Generations</a></li>
+        <li><a href="#5">Preference Leakage</a></li>
+        <li><a href="#6">Judging the Judges</a></li>
+        <li><a href="#7">Who Validates the Validators?</a></li>
+        <li><a href="#8">JudgeBench</a></li>
+        <li><a href="#9">Replacing Judges with Juries</a></li>
+        <li><a href="#10">Ask, Don't Judge</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2 class="group">Can a model judge at all?</h2>
+
+  <section class="item" id="1">
+    <h3><span class="n">1</span>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</h3>
+    <p>Human preference is the reference for judging chat assistants, and it is expensive to collect. This paper asks whether a strong LLM can stand in for it on open-ended questions. To test that, the authors build two benchmarks: MT-bench, a set of multi-turn questions, and Chatbot Arena, a crowdsourced platform where models battle each other.</p>
+    <p>GPT-4 as a judge matched both controlled and crowdsourced human preferences with <span class="figure">over 80% agreement</span>, the same level of agreement humans reach with each other. The paper also examines the limits that later papers on this list measure in detail: position bias, verbosity bias, self-enhancement bias and limited reasoning ability, and proposes fixes for some of them. The MT-bench questions, <span class="figure">3K</span> expert votes and <span class="figure">30K</span> conversations with human preferences are public.</p>
+    <a class="go" href="https://arxiv.org/abs/2306.05685" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2306.05685</span>
+  </section>
+
+  <section class="item" id="2">
+    <h3><span class="n">2</span>G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment</h3>
+    <p>Reference-based metrics such as BLEU and ROUGE correlate poorly with human judgement, especially on tasks that need creativity and diversity, and they need a reference answer. G-Eval uses an LLM as a reference-free judge with two additions: chain-of-thought, and a form-filling paradigm. The authors test it on text summarization and dialogue generation.</p>
+    <p>With GPT-4 as the backbone it reached a <span class="figure">0.514</span> Spearman correlation with humans on summarization, outperforming all previous methods by a large margin. The paper also raises an early warning, close to what item 4 measures: LLM-based evaluators may be biased towards text written by LLMs.</p>
+    <a class="go" href="https://arxiv.org/abs/2303.16634" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2303.16634</span>
+  </section>
+
+  <h2 class="group">Where judges go wrong</h2>
+
+  <section class="item" id="3">
+    <h3><span class="n">3</span>Large Language Models are not Fair Evaluators</h3>
+    <p>When a judge compares two answers, they have to appear in some order. This paper shows the order alone can be used to hack the result: by changing which response comes first, one model can be made to look considerably better than the other. With ChatGPT as the evaluator, Vicuna-13B beat ChatGPT on <span class="figure">66 of 80</span> tested queries.</p>
+    <p>The three fixes are simple enough to use today. Multiple Evidence Calibration makes the judge write out evidence before it gives a rating. Balanced Position Calibration scores the answers in different orders and aggregates the results. Human-in-the-Loop Calibration measures how hard each example is and asks a person when needed. Together they brought the judge's verdicts closer to human judgements.</p>
+    <a class="go" href="https://arxiv.org/abs/2305.17926" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2305.17926</span>
+  </section>
+
+  <section class="item" id="4">
+    <h3><span class="n">4</span>LLM Evaluators Recognize and Favor Their Own Generations</h3>
+    <p>Using the same model to produce answers and to grade them is common: in benchmarking, reward modelling, constitutional AI and self-refinement. This paper studies the bias that comes with it, self-preference: an LLM evaluator scoring its own outputs higher than others' while human annotators rate them as equal in quality. The question is whether the model actually recognises its own writing.</p>
+    <p>Out of the box, GPT-4 and Llama 2 have non-trivial accuracy at telling their own outputs apart from those of other LLMs and humans. By fine-tuning, the authors find a linear correlation between how well a model recognises itself and how strongly it prefers itself, and controlled experiments show the causal explanation holds up against straightforward confounders. If your judge and your generator are the same model, check for it.</p>
+    <a class="go" href="https://arxiv.org/abs/2404.13076" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2404.13076</span>
+  </section>
+
+  <section class="item" id="5">
+    <h3><span class="n">5</span>Preference Leakage: A Contamination Problem in LLM-as-a-judge</h3>
+    <p>LLM judges and LLM-generated training data are two of the main ways models get built and evaluated, and they are often used together. This paper looks at what happens when the model that generates the synthetic data and the model that judges are related. It defines three kinds of relatedness: the same model, an inheritance relationship, and the same model family.</p>
+    <p>Across multiple LLM baselines and benchmarks, judges were biased towards the student models trained on data from a related model. The authors call this preference leakage and find it pervasive, a real-world problem, and harder to detect than the judge biases identified before it. Before you pick a judge, check which model produced your training data.</p>
+    <a class="go" href="https://arxiv.org/abs/2502.01534" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2502.01534</span>
+  </section>
+
+  <h2 class="group">Check the judge before you trust it</h2>
+
+  <section class="item" id="6">
+    <h3><span class="n">6</span>Judging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges</h3>
+    <p>This study picks a clean setting where inter-human agreement is high, then tests <span class="figure">13</span> judge models of different sizes and families on the answers of <span class="figure">nine</span> exam-taker models, both base and instruction-tuned.</p>
+    <p>Only the best and largest judges reached reasonable alignment with humans, and they were still well behind human-to-human agreement: their scores could differ <span class="figure">by up to 5 points</span> from the human ones. The judges were sensitive to prompt complexity and length, and tended towards leniency. The lesson for anyone validating a judge is to look past simple percent agreement: judges with high percent agreement still assigned vastly different scores. For ranking the nine models, even smaller judges gave a reasonable signal.</p>
+    <a class="go" href="https://arxiv.org/abs/2406.12624" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2406.12624</span>
+  </section>
+
+  <section class="item" id="7">
+    <h3><span class="n">7</span>Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences</h3>
+    <p>An LLM judge inherits the problems of the LLMs it evaluates, so it needs validating too. The authors build EvalGen, an interface that helps you write evaluation criteria and generates candidate implementations for each one, as Python functions or LLM grader prompts. You grade a subset of outputs by hand, and EvalGen keeps the implementations that best agree with your grades.</p>
+    <p>The bigger finding is about people. The authors observed what they call criteria drift: you need criteria to grade outputs, but grading outputs is how you work out your criteria. Some criteria depended on the specific outputs people had seen. That raises serious questions for any process that fixes the rubric before anyone has looked at real outputs.</p>
+    <a class="go" href="https://arxiv.org/abs/2404.12272" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2404.12272</span>
+  </section>
+
+  <section class="item" id="8">
+    <h3><span class="n">8</span>JudgeBench: A Benchmark for Evaluating LLM-based Judges</h3>
+    <p>Most judge benchmarks measure agreement with human preferences. On hard tasks that is a weak signal, because crowdsourced preference is a poor guide to whether an answer is factually and logically correct. JudgeBench converts existing difficult datasets into challenging response pairs across knowledge, reasoning, math and coding, each labelled by objective correctness.</p>
+    <p>It tested prompted judges, fine-tuned judges, multi-agent judges and reward models. Many strong models, GPT-4o among them, performed just slightly better than random guessing. As model responses get more sophisticated, the judge has to get stronger too, and this is one way to check whether yours has.</p>
+    <a class="go" href="https://arxiv.org/abs/2410.12784" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2410.12784</span>
+  </section>
+
+  <h2 class="group">Better ways to judge</h2>
+
+  <section class="item" id="9">
+    <h3><span class="n">9</span>Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models</h3>
+    <p>Evaluations most often use a single large judge such as GPT-4. The authors point out that this is costly, has been shown to introduce intra-model bias, and that very large models are often unnecessary. Their alternative is a Panel of LLm evaluators (PoLL): a larger number of smaller models drawn from disjoint model families.</p>
+    <p>Across three judge settings and six datasets, the panel outperformed a single large judge, showed less intra-model bias because its members come from different families, and was <span class="figure">over seven times less expensive</span>. It pairs well with items 4 and 5, which show how a judge can favour its own kind.</p>
+    <a class="go" href="https://arxiv.org/abs/2404.18796" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2404.18796</span>
+  </section>
+
+  <section class="item" id="10">
+    <h3><span class="n">10</span>Ask, Don't Judge: Binary Questions for Interpretable LLM Evaluation and Self-Improvement</h3>
+    <p>Holistic LLM judges often return a single opaque score that is hard to debug. BINEVAL breaks the evaluation criteria into atomic binary questions. A meta-prompt generates fine-grained questions for the task, an LLM answers each one independently for every output, and the verdicts are aggregated into multi-dimensional scores you can inspect question by question.</p>
+    <p>On SummEval, Topical-Chat and QAGS it matched or outperformed strong baselines including UniEval and G-Eval (item 2), with especially strong results on factual consistency. It also avoided the ceiling effects common in earlier LLM judges, so borderline outputs and clearly flawed ones were easier to tell apart. The same question-level feedback also helped improve prompts, both the evaluator's and the generator's.</p>
+    <a class="go" href="https://arxiv.org/abs/2606.27226" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2606.27226</span>
+  </section>
+
+  <div class="takeaway">
+    <p><strong>Read 3 and 4 together.</strong> In item 3 the verdict moves when nothing but the order of the answers changes. In item 4 the judge favours text it recognises as its own, even when people rate the answers as equal. Neither has anything to do with how good the answer is. Both are cheap to test for: score every pair in both orders, and do not let the model that wrote the answers be the only one grading them.</p>
+  </div>
+
+  <div class="cta">
+    <p>We cover LLM as a judge in our live cohort, <strong>Building AI Agents for Enterprise</strong>: rubrics, binary scoring, pairwise judges, position and self-preference bias, and validating a judge against a golden dataset with error analysis.</p>
+    <a class="btn" href="/">See the course</a><a class="btn ghost" href="/webinars">Upcoming webinars</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Beyond Vectors · Figures are quoted from each paper's abstract. · <a href="/reading-list/">More reading lists</a></div></footer>
+</body>
+</html>

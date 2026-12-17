@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How LLMs learned to use tools: 10 papers | Beyond Vectors</title>
+  <meta name="description" content="Ten papers on how language models learned to call tools, how they choose among many tools, and how tool use is benchmarked." />
+  <link rel="canonical" href="https://beyondvectors.com/reading-list/tool-use" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beyondvectors.com/reading-list/tool-use" />
+  <meta property="og:title" content="How LLMs learned to use tools: 10 papers" />
+  <meta property="og:description" content="Toolformer, ReAct, Gorilla, ToolLLM, tool retrieval and the benchmarks that score tool use: ten papers, each in a paragraph." />
+  <meta property="og:image" content="https://beyondvectors.com/og-image.jpg" />
+  <meta property="og:site_name" content="Beyond Vectors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/reading-list/style.css" />
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="/"><img src="/logo.jpeg" alt="Beyond Vectors" /></a>
+  <nav><a href="/reading-list/">Reading lists</a><a href="/webinars">Webinars</a></nav>
+</div></div>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker">Reading list · Tool use</p>
+    <h1>How LLMs learned to use tools, and how we measure it</h1>
+    <p class="lede">Tool calling looks like a single API feature. Behind it are a few years of research on how models learn to call tools, how they pick the right one from a long list, and how anyone can tell whether they do it reliably. Here are ten papers that trace that path, each in a paragraph.</p>
+    <nav class="toc" aria-label="Papers in this list">
+      <ol>
+        <li><a href="#1">Toolformer</a></li>
+        <li><a href="#2">ReAct</a></li>
+        <li><a href="#3">Gorilla</a></li>
+        <li><a href="#4">ToolLLM</a></li>
+        <li><a href="#5">ToolRL</a></li>
+        <li><a href="#6">MetaTool</a></li>
+        <li><a href="#7">RAG-MCP</a></li>
+        <li><a href="#8">ToolSandbox</a></li>
+        <li><a href="#9">τ-bench</a></li>
+        <li><a href="#10">MCP-Universe</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2 class="group">How models learned to call tools</h2>
+
+  <section class="item" id="1">
+    <h3><span class="n">1</span>Toolformer: Language Models Can Teach Themselves to Use Tools</h3>
+    <p>Language models are strong at new tasks from a few examples, yet weak at basic things like arithmetic or looking up a fact, where much smaller tools do well. Toolformer is trained to decide which API to call, when to call it, what arguments to pass, and how to fold the result back into its next tokens.</p>
+    <p>The training is self-supervised and needs only a handful of demonstrations for each API. The tools include a calculator, a Q&amp;A system, two search engines, a translation system and a calendar. The result improves zero-shot performance across many tasks, often competitive with much larger models, without losing its core language modelling ability. The model, not a hand-written rule, decides when a tool is needed.</p>
+    <a class="go" href="https://arxiv.org/abs/2302.04761" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2302.04761</span>
+  </section>
+
+  <section class="item" id="2">
+    <h3><span class="n">2</span>ReAct: Synergizing Reasoning and Acting in Language Models</h3>
+    <p>Before ReAct, reasoning (chain-of-thought) and acting (generating action plans) were studied separately. ReAct has the model produce both, interleaved: a thought, then an action, then what the action returned, then the next thought. The reasoning helps it track and update its plan and handle exceptions; the actions let it fetch information it does not have.</p>
+    <p>On HotpotQA and Fever, calling a simple Wikipedia API helped it avoid the hallucination and error propagation of chain-of-thought alone. On ALFWorld and WebShop it beat imitation and reinforcement learning methods by <span class="figure">34% and 10%</span> absolute success rate, prompted with only one or two examples. Thought, action, observation, repeat: that is the shape of a basic agent loop.</p>
+    <a class="go" href="https://arxiv.org/abs/2210.03629" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2210.03629</span>
+  </section>
+
+  <section class="item" id="3">
+    <h3><span class="n">3</span>Gorilla: Large Language Model Connected with Massive APIs</h3>
+    <p>Calling an API means getting the arguments exactly right, and models tend to hallucinate the wrong usage. Gorilla is a finetuned LLaMA model that surpasses GPT-4 at writing API calls, evaluated on APIBench, a dataset of HuggingFace, TorchHub and TensorHub APIs built for the paper.</p>
+    <p>The more practical finding is the retriever. Combined with a document retriever, Gorilla adapts to documentation that changes at test time, and substantially reduces the hallucination you get from prompting a model directly. APIs change versions constantly, so a model that reads the current docs beats one that memorised the old ones.</p>
+    <a class="go" href="https://arxiv.org/abs/2305.15334" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2305.15334</span>
+  </section>
+
+  <section class="item" id="4">
+    <h3><span class="n">4</span>ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs</h3>
+    <p>Open models lagged far behind ChatGPT at tool use because instruction tuning ignored it. ToolLLM builds the missing training data. It collects <span class="figure">16,464 real-world RESTful APIs</span> across 49 categories from RapidAPI Hub, has ChatGPT write single-tool and multi-tool instructions for them, and searches for a valid chain of API calls for each one, using a depth-first search over reasoning traces.</p>
+    <p>The dataset is ToolBench. LLaMA fine-tuned on it, ToolLLaMA, comes with a neural API retriever that recommends APIs for each instruction, performs comparably to ChatGPT, and generalises to unseen APIs. The paper also ships ToolEval, an automatic evaluator for tool use.</p>
+    <a class="go" href="https://arxiv.org/abs/2307.16789" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2307.16789</span>
+  </section>
+
+  <section class="item" id="5">
+    <h3><span class="n">5</span>ToolRL: Reward is All Tool Learning Needs</h3>
+    <p>Supervised fine-tuning teaches tool use from examples, but it struggles to generalise to unfamiliar or complex tool calls. ToolRL trains with reinforcement learning instead (GRPO), and the paper is about the hard part: the reward. A call can use several tools with different parameters, so just checking the final answer gives too coarse a signal.</p>
+    <p>The authors study reward types, scales, granularity and how they change over training, then propose a reward designed for tool selection and application. Across several benchmarks it improves on the base models by <span class="figure">17%</span> and on SFT models by <span class="figure">15%</span>. It is a 2025 paper, and a good read on how tool use is now trained rather than only prompted.</p>
+    <a class="go" href="https://arxiv.org/abs/2504.13958" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2504.13958</span>
+  </section>
+
+  <h2 class="group">Picking the right tool</h2>
+
+  <section class="item" id="6">
+    <h3><span class="n">6</span>MetaTool Benchmark for Large Language Models: Deciding Whether to Use Tools and Which to Use</h3>
+    <p>An agent has to make two decisions before any call: does this request need a tool at all, and which tool from the collection? MetaTool tests exactly that. Its dataset, ToolE, has prompts for single-tool and multi-tool cases, and four selection subtasks: similar choices, specific scenarios, tools with possible reliability issues, and picking several tools.</p>
+    <p>Across eight popular LLMs, most still struggle to select tools effectively. The advice for anyone writing tools is the useful part: the authors strongly recommend rewriting each tool's description with a model suited to the LLM that will read it. Tool descriptions are prompts, and they deserve the same care.</p>
+    <a class="go" href="https://arxiv.org/abs/2310.03128" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2310.03128</span>
+  </section>
+
+  <section class="item" id="7">
+    <h3><span class="n">7</span>RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation</h3>
+    <p>Connect enough MCP servers and every tool description goes into every prompt. The prompt bloats, and the model has more to choose from. RAG-MCP treats tool discovery as retrieval: it indexes the tool descriptions, retrieves the ones most relevant to the query, and passes only those to the model.</p>
+    <p>In the paper's experiments, including an MCP stress test, this cut prompt tokens by <span class="figure">over 50%</span> and more than tripled tool selection accuracy, <span class="figure">43.13% against 13.62%</span> for the baseline. This is tool retrieval: once the tool list is long, choosing which tools the model even sees becomes part of the design.</p>
+    <a class="go" href="https://arxiv.org/abs/2505.03275" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2505.03275</span>
+  </section>
+
+  <h2 class="group">Measuring tool use</h2>
+
+  <section class="item" id="8">
+    <h3><span class="n">8</span>ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities</h3>
+    <p>Earlier benchmarks mostly scored stateless web APIs from a single user prompt. ToolSandbox, released at github.com/apple/ToolSandbox, adds what real tools do: they change state, and one tool's call can depend on another's. It includes a built-in user simulator for on-policy conversations and checks intermediate and final milestones along whatever path the model takes.</p>
+    <p>It finds a significant gap between open source and proprietary models. Tasks it calls State Dependency, Canonicalization and Insufficient Information challenge even the most capable models. The last one is worth testing in your own agent: what does it do when it does not have what the tool needs?</p>
+    <a class="go" href="https://arxiv.org/abs/2408.04682" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2408.04682</span>
+  </section>
+
+  <section class="item" id="9">
+    <h3><span class="n">9</span>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</h3>
+    <p>τ-bench simulates a conversation between a user, played by a language model, and an agent that has domain API tools and policy rules to follow. It grades by comparing the database at the end of the conversation with the expected goal state, so the agent is judged on what it did, not what it said.</p>
+    <p>It also introduces pass^k, a metric for how reliable an agent is over multiple trials. State-of-the-art function calling agents like gpt-4o succeeded on <span class="figure">under 50%</span> of tasks, and pass^8 was <span class="figure">under 25%</span> in the retail domain. An agent that gets a task right once and wrong on a retry is not one you can ship.</p>
+    <a class="go" href="https://arxiv.org/abs/2406.12045" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2406.12045</span>
+  </section>
+
+  <section class="item" id="10">
+    <h3><span class="n">10</span>MCP-Universe: Benchmarking Large Language Models with Real-World Model Context Protocol Servers</h3>
+    <p>MCP-Universe evaluates models against real MCP servers: 6 domains across 11 servers, from location navigation and repository management to financial analysis, 3D design, browser automation and web search. Evaluators are execution-based, and some fetch real-time ground truth for tasks whose answers change.</p>
+    <p>Even top models fell short: GPT-5 <span class="figure">43.72%</span>, Grok-4 <span class="figure">33.33%</span> and Claude-4.0-Sonnet <span class="figure">29.44%</span>. Inputs grow quickly with each step, and agents often do not know how to use an unfamiliar MCP server. Enterprise agents like Cursor did no better than standard ReAct frameworks, a fair reminder that item 2's loop is still a strong baseline.</p>
+    <a class="go" href="https://arxiv.org/abs/2508.14704" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2508.14704</span>
+  </section>
+
+  <div class="takeaway">
+    <p><strong>Read 6 and 7 together.</strong> MetaTool shows that deciding whether to use a tool, and which one, is where most models still struggle. RAG-MCP shows one fix that needs no new model: retrieve the few relevant tools and show the model only those, and selection accuracy more than tripled. How you describe your tools and how many you put in front of the model are design decisions, and they matter as much as the model you pick.</p>
+  </div>
+
+  <div class="cta">
+    <p>We cover what a tool is, JSON tool schemas, the agent loop, ReAct, multi-step tool calls, error handling in tools, tool routing and tool retrieval in our live cohort, <strong>Building AI Agents for Enterprise</strong>.</p>
+    <a class="btn" href="/">See the course</a><a class="btn ghost" href="/webinars">Upcoming webinars</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Beyond Vectors · Figures are quoted from each paper's abstract. · <a href="/reading-list/">More reading lists</a></div></footer>
+</body>
+</html>

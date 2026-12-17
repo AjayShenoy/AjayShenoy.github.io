@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parsing documents for RAG: 9 open-source repos | Beyond Vectors</title>
+  <meta name="description" content="Nine open-source repos that turn PDFs, Office files and scans into clean Markdown or JSON for RAG: fast converters, full parsing pipelines and OCR models." />
+  <link rel="canonical" href="https://beyondvectors.com/reading-list/document-parsing" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beyondvectors.com/reading-list/document-parsing" />
+  <meta property="og:title" content="Parsing documents for RAG: 9 open-source repos" />
+  <meta property="og:description" content="Fast converters, full parsing pipelines and OCR models for scans: nine repos for turning documents into clean text for RAG, each in a paragraph." />
+  <meta property="og:image" content="https://beyondvectors.com/og-image.jpg" />
+  <meta property="og:site_name" content="Beyond Vectors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/reading-list/style.css" />
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="/"><img src="/logo.jpeg" alt="Beyond Vectors" /></a>
+  <nav><a href="/reading-list/">Reading lists</a><a href="/webinars">Webinars</a></nav>
+</div></div>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker">Reading list · Document parsing for RAG</p>
+    <h1>9 repos for parsing documents for RAG</h1>
+    <p class="lede">A RAG system is only as good as the text you feed it. If tables come out scrambled, headers repeat on every chunk or a scanned page comes back empty, no retriever or prompt will fix it later. Here are nine open-source repos for that first step, from quick converters to OCR models for the hard pages, with what each does and where it stops.</p>
+    <nav class="toc" aria-label="Repos in this list">
+      <ol>
+        <li><a href="#1">MarkItDown</a></li>
+        <li><a href="#2">LiteParse</a></li>
+        <li><a href="#3">Docling</a></li>
+        <li><a href="#4">MinerU</a></li>
+        <li><a href="#5">Marker</a></li>
+        <li><a href="#6">Unstructured</a></li>
+        <li><a href="#7">PaddleOCR</a></li>
+        <li><a href="#8">olmOCR</a></li>
+        <li><a href="#9">Chandra</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2 class="group">Fast conversion for clean files</h2>
+
+  <section class="item" id="1">
+    <h3><span class="n">1</span>MarkItDown</h3>
+    <p>A lightweight Python utility from Microsoft that converts files to Markdown for LLMs and text pipelines. It reads PDF, PowerPoint, Word, Excel, images, audio, HTML, CSV, JSON, XML, ZIP archives, EPUBs and YouTube URLs, and focuses on keeping the important structure (headings, lists, tables, links) as Markdown rather than flattening it to plain text. The README says the output is meant for text analysis tools, not high-fidelity conversion for people to read.</p>
+    <p>The README explains the choice of Markdown: mainstream LLMs speak it natively, and it is token-efficient. It is the quickest first pass over a folder of mixed files. Two things to know: image captioning and speech transcription rely on web-hosted services, and it reads files with the privileges of the process running it, so sanitise inputs in untrusted settings.</p>
+    <a class="go" href="https://github.com/microsoft/markitdown" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 202.5k ⭐</span>
+  </section>
+
+  <section class="item" id="2">
+    <h3><span class="n">2</span>LiteParse</h3>
+    <p>A standalone PDF parser from the LlamaIndex team, built only to be fast and light. It extracts text with its position on the page using PDFium, at <span class="figure">about 2-5ms per page</span>, with bounding boxes, and outputs Markdown, JSON or text. Everything runs locally. Tesseract OCR is bundled, and you can plug in your own OCR server or its small CPU models.</p>
+    <p>The feature that matters most for a pipeline is complexity detection: a cheap check of whether a document needs OCR or heavier parsing, so you can route it, reject it or estimate the cost before a full parse. The README is clear about its limit: for dense tables, multi-column layouts, charts, handwriting or scans, its paid cloud parser does better.</p>
+    <a class="go" href="https://github.com/run-llama/liteparse" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 13.7k ⭐</span>
+  </section>
+
+  <h2 class="group">Full parsing pipelines</h2>
+
+  <section class="item" id="3">
+    <h3><span class="n">3</span>Docling</h3>
+    <p>Docling parses PDFs, Office files, HTML, EPUB, email, LaTeX, images, audio and more into one representation, the DoclingDocument. For PDFs it understands page layout, reading order, table structure, code, formulas and image classification, with OCR for scanned pages and optional vision-language models such as GraniteDocling.</p>
+    <p>It exports to Markdown, HTML or lossless JSON, so you keep structure you can chunk on (headings, tables, sections) instead of one flat string. It runs locally for sensitive data and air-gapped environments, and plugs into LangChain, LlamaIndex, CrewAI and Haystack, or runs as an MCP server or API service. A strong default when you want one library for many formats.</p>
+    <a class="go" href="https://github.com/docling-project/docling" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 72.1k ⭐</span>
+  </section>
+
+  <section class="item" id="4">
+    <h3><span class="n">4</span>MinerU</h3>
+    <p>MinerU turns complex PDFs, scanned images and Office documents into Markdown and structured data for AI. The README shows it extracting figures and equations and joining text and tables that break across pages, which is exactly where naive extraction splits a table in two.</p>
+    <p>Version 4 has four parsing tiers (flash, basic, standard, advanced) that trade quality against speed and resources, and recent releases focus on table structure, formula rendering and long pages. Its license is the MinerU Open Source License, based on Apache 2.0 with additional conditions, so read it before you ship it in a product.</p>
+    <a class="go" href="https://github.com/opendatalab/MinerU" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 85.3k ⭐</span>
+  </section>
+
+  <section class="item" id="5">
+    <h3><span class="n">5</span>Marker</h3>
+    <p>Marker converts PDFs, images, PPTX, DOCX, XLSX, HTML and EPUB to Markdown, JSON, chunks or HTML. It formats tables, forms, equations, links and code blocks, extracts images, and removes headers, footers and other artifacts that otherwise repeat in every chunk. An optional LLM mode merges tables across pages and pulls values from forms.</p>
+    <p>It has several modes. On Datalab's own benchmark, the CPU-only fast mode runs at <span class="figure">23.6 pages a second</span> and a GPU mode reaches the top accuracy; these are the vendor's figures. The code is Apache 2.0, but the model weights use a modified OpenRAIL-M license that is free for research, personal use and startups under $5M in funding or revenue.</p>
+    <a class="go" href="https://github.com/datalab-to/marker" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 41.3k ⭐</span>
+  </section>
+
+  <section class="item" id="6">
+    <h3><span class="n">6</span>Unstructured</h3>
+    <p>The unstructured library is the ingestion and pre-processing layer: partition functions split PDFs, HTML, Word documents, emails and many more formats into a list of document elements, the input to your cleaning and chunking step. The generic partition function detects the file type and routes it to the right parser (some formats need extra dependencies).</p>
+    <p>The README is candid about its limits. By its own benchmark the open-source library scores well below the company's paid Transform API on table cell accuracy, and it sends lightweight usage analytics by default (set DO_NOT_TRACK to opt out). Use it for broad format coverage and a uniform element list, and pair it with a stronger parser where tables matter.</p>
+    <a class="go" href="https://github.com/Unstructured-IO/unstructured" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 16k ⭐</span>
+  </section>
+
+  <h2 class="group">OCR models for scans and hard pages</h2>
+
+  <section class="item" id="7">
+    <h3><span class="n">7</span>PaddleOCR</h3>
+    <p>PaddleOCR converts PDFs and images into structured Markdown or JSON. It has two document paths: PaddleOCR-VL, a <span class="figure">0.9B</span> vision-language model that combines layout analysis with region-level recognition, and PP-StructureV3, which also returns fine-grained coordinates for table cells and text. Alongside them is text recognition in more than 100 languages.</p>
+    <p>The README reports state-of-the-art benchmark scores for its latest models; treat those as the project's own numbers. In practice it is deeply integrated with RAG platforms such as Dify and RAGFlow, and it runs on NVIDIA GPUs, Intel CPUs and other accelerators. Reach for it when your documents are scans, photos or many scripts.</p>
+    <a class="go" href="https://github.com/PaddlePaddle/PaddleOCR" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 94.6k ⭐</span>
+  </section>
+
+  <section class="item" id="8">
+    <h3><span class="n">8</span>olmOCR</h3>
+    <p>A toolkit from AllenAI for converting PDFs and image-based documents into clean plain text or Markdown. It handles equations, tables, handwriting and complex formatting, removes headers and footers, and keeps a natural reading order even with figures, multiple columns and insets.</p>
+    <p>It runs a 7B-parameter vision-language model, so it needs a GPU; the README puts the cost at <span class="figure">under $200 per million pages</span>. It also ships olmOCR-Bench, more than 7,000 test cases across 1,400 documents, which is useful for testing any parser on your kind of pages. Built for converting large collections, such as LLM training data.</p>
+    <a class="go" href="https://github.com/allenai/olmocr" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 19.9k ⭐</span>
+  </section>
+
+  <section class="item" id="9">
+    <h3><span class="n">9</span>Chandra OCR 2</h3>
+    <p>An OCR model from the Marker team that converts images and PDFs into HTML, Markdown or JSON while keeping layout. It is built for the pages other tools give up on: handwriting, forms (including checkboxes), complex tables and math, in 90+ languages, and it extracts and captions images and diagrams.</p>
+    <p>The README reports <span class="figure">85.8 on the olmOCR benchmark</span>, its makers' figure. Fast inference wants an NVIDIA GPU through vLLM (the weights are about 10.6 GB); on a Mac or CPU a page can take minutes. The model weights are under OpenRAIL-M, so check the terms before commercial use.</p>
+    <a class="go" href="https://github.com/datalab-to/chandra" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 12.9k ⭐</span>
+  </section>
+
+  <div class="takeaway">
+    <p><strong>Read 2 and 9 together.</strong> LiteParse parses a clean page in milliseconds on your own machine and can flag the documents that need OCR or heavier parsing. Chandra wants a GPU and reads handwriting, forms and complex tables. A RAG pipeline over real-world documents often needs both: a cheap path for the clean pages and a heavy one for the rest, with the routing decided before you spend GPU time.</p>
+  </div>
+
+  <div class="cta">
+    <p>We cover document preparation, Docling, metadata, Markdown header and document-structure chunking, and end-to-end RAG in our live cohort, <strong>Building AI Agents for Enterprise</strong>.</p>
+    <a class="btn" href="/">See the course</a><a class="btn ghost" href="/webinars">Upcoming webinars</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Beyond Vectors · Star counts fetched on 18 Dec 2026; descriptions from each project's README. Benchmark figures are the projects' own. · <a href="/reading-list/">More reading lists</a></div></footer>
+</body>
+</html>
