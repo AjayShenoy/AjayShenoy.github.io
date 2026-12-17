@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where your LLM bill actually goes: 10 papers | Beyond Vectors</title>
+  <meta name="description" content="Ten papers on what really drives the cost of LLM inference: tokenizers, prompt compression and caching, model routing, reasoning tokens and serving." />
+  <link rel="canonical" href="https://beyondvectors.com/reading-list/llm-bill" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beyondvectors.com/reading-list/llm-bill" />
+  <meta property="og:title" content="Where your LLM bill actually goes: 10 papers" />
+  <meta property="og:description" content="Tokenizers, prompt compression, caching, routing, reasoning tokens and serving: ten papers, each in a paragraph." />
+  <meta property="og:image" content="https://beyondvectors.com/og-image.jpg" />
+  <meta property="og:site_name" content="Beyond Vectors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/reading-list/style.css" />
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="/"><img src="/logo.jpeg" alt="Beyond Vectors" /></a>
+  <nav><a href="/reading-list/">Reading lists</a><a href="/webinars">Webinars</a></nav>
+</div></div>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker">Reading list · LLM inference cost</p>
+    <h1>Where your LLM bill actually goes</h1>
+    <p class="lede">Most people compare models by price per token. But how many tokens you send, which model answers, how long it thinks and how it is served all move the bill before that price comes into it. Here are ten papers that show how, each in a paragraph.</p>
+    <nav class="toc" aria-label="Papers in this list">
+      <ol>
+        <li><a href="#1">Language Model Tokenizers Introduce Unfairness Between Languages</a></li>
+        <li><a href="#2">Do All Languages Cost the Same?</a></li>
+        <li><a href="#3">LLMLingua</a></li>
+        <li><a href="#4">Prompt Cache</a></li>
+        <li><a href="#5">FrugalGPT</a></li>
+        <li><a href="#6">RouteLLM</a></li>
+        <li><a href="#7">Do NOT Think That Much for 2+3=?</a></li>
+        <li><a href="#8">Scaling LLM Test-Time Compute Optimally</a></li>
+        <li><a href="#9">Speculative Decoding</a></li>
+        <li><a href="#10">PagedAttention (vLLM)</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2 class="group">You pay before the model runs</h2>
+
+  <section class="item" id="1">
+    <h3><span class="n">1</span>Language Model Tokenizers Introduce Unfairness Between Languages</h3>
+    <p>APIs bill by the token, and a token is whatever the tokenizer decided it is. This paper translates the same text into different languages and compares how long it becomes after tokenization. The difference reaches <span class="figure">up to 15x</span>. Tokenizers trained specifically for multilingual use still show it, and even character-level and byte-level models differ by more than 4x for some language pairs.</p>
+    <p>The authors point out the gap shows up three ways: what each request costs, how long it takes, and how much content fits in the context window. If your users write in more than one language, your cost per user is not one number.</p>
+    <a class="go" href="https://arxiv.org/abs/2305.15425" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2305.15425</span>
+  </section>
+
+  <section class="item" id="2">
+    <h3><span class="n">2</span>Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models</h3>
+    <p>Paper 1 measures tokenizers. This one measures the bill. The authors run OpenAI's API on multilingual benchmarks in <span class="figure">22 languages</span> and look at what each costs next to how well it works.</p>
+    <p>Their finding: speakers of a large number of the supported languages are overcharged while getting poorer results, and they tend to come from regions where the APIs are less affordable to begin with. If you build for users outside English, read this before you set a price.</p>
+    <a class="go" href="https://arxiv.org/abs/2305.13707" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2305.13707</span>
+  </section>
+
+  <h2 class="group">Send fewer tokens</h2>
+
+  <section class="item" id="3">
+    <h3><span class="n">3</span>LLMLingua: Compressing Prompts for Accelerated Inference</h3>
+    <p>Chain-of-thought prompting and in-context examples push prompts to tens of thousands of tokens. LLMLingua compresses the prompt before it reaches the model, coarse to fine: a budget controller decides how much of each part to keep, and a token-level iterative algorithm drops tokens while modelling how the remaining ones depend on each other.</p>
+    <p>Across GSM8K, BBH, ShareGPT and Arxiv-March23 it reaches <span class="figure">up to 20x compression</span> with little performance loss. Tokens you never send are tokens you never pay for.</p>
+    <a class="go" href="https://arxiv.org/abs/2310.05736" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2310.05736</span>
+  </section>
+
+  <section class="item" id="4">
+    <h3><span class="n">4</span>Prompt Cache: Modular Attention Reuse for Low-Latency Inference</h3>
+    <p>Most prompts repeat a lot: the system message, the template, the same documents passed in as context. Prompt Cache precomputes the attention states of these repeated segments on the server and reuses them whenever they appear again. A schema marks which segments can be reused ("prompt modules") and keeps their positions correct.</p>
+    <p>Time to first token drops by <span class="figure">8x on GPU and 60x on CPU</span>, with the same outputs and no change to the model's weights. It is also a good reason to keep the stable parts of your prompt identical from one request to the next.</p>
+    <a class="go" href="https://arxiv.org/abs/2311.04934" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2311.04934</span>
+  </section>
+
+  <h2 class="group">Ask a cheaper model first</h2>
+
+  <section class="item" id="5">
+    <h3><span class="n">5</span>FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance</h3>
+    <p>The paper starts with prices: fees for popular LLM APIs differed by up to two orders of magnitude. It lays out three ways to spend less: adapt the prompt, approximate the LLM, or cascade through several LLMs. FrugalGPT is the cascade. It learns which combination of models to use for each query, so not every query goes to the most expensive one.</p>
+    <p>It matched the best individual model (GPT-4) with <span class="figure">up to 98% cost reduction</span>, or beat GPT-4's accuracy by 4% at the same cost.</p>
+    <a class="go" href="https://arxiv.org/abs/2305.05176" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2305.05176</span>
+  </section>
+
+  <section class="item" id="6">
+    <h3><span class="n">6</span>RouteLLM: Learning to Route LLMs with Preference Data</h3>
+    <p>The same goal as FrugalGPT with a different mechanism. Instead of trying models in turn, a router decides up front, per query, whether a stronger or a weaker model should answer. The routers are trained on human preference data, with data augmentation.</p>
+    <p>On widely used benchmarks this cut cost by <span class="figure">over 2x</span> in some cases without hurting response quality. The routers also kept working when the strong and weak models were swapped for different ones at test time, so a router can outlive the next model release.</p>
+    <a class="go" href="https://arxiv.org/abs/2406.18665" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2406.18665</span>
+  </section>
+
+  <h2 class="group">Think only as much as the question needs</h2>
+
+  <section class="item" id="7">
+    <h3><span class="n">7</span>Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs</h3>
+    <p>Reasoning models such as o1 work through long chains of thought, and every thinking token is generated like any other output token. This paper is the first comprehensive study of overthinking: spending a lot of compute on simple problems for minimal benefit. The title's 2+3 is the example.</p>
+    <p>It proposes efficiency metrics for both the final answer and the reasoning process, and a self-training approach that shortens reasoning without losing accuracy on GSM8K, MATH500, GPQA and AIME.</p>
+    <a class="go" href="https://arxiv.org/abs/2412.21187" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2412.21187</span>
+  </section>
+
+  <section class="item" id="8">
+    <h3><span class="n">8</span>Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters</h3>
+    <p>The other side of paper 7. Given a fixed inference budget, how should you spend it? It depends on how hard the prompt is. Allocating test-time compute per prompt, which the authors call compute-optimal, is <span class="figure">more than 4x more efficient</span> than a best-of-N baseline.</p>
+    <p>In a FLOPs-matched comparison, on problems where a smaller model already has some success, extra test-time compute lets it beat a model <span class="figure">14x larger</span>. Spending more on hard questions and less on easy ones beats one setting for everything.</p>
+    <a class="go" href="https://arxiv.org/abs/2408.03314" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2408.03314</span>
+  </section>
+
+  <h2 class="group">Serve it faster</h2>
+
+  <section class="item" id="9">
+    <h3><span class="n">9</span>Fast Inference from Transformers via Speculative Decoding</h3>
+    <p>Generating K tokens normally takes K runs of the large model, one after another. Speculative decoding lets a smaller, faster model guess several tokens ahead, and the large model checks those guesses in parallel. A new sampling method keeps the output distribution exactly the same as the large model's alone.</p>
+    <p>On T5-XXL it ran <span class="figure">2x to 3x faster</span> with identical outputs, with no retraining and no change to the architecture.</p>
+    <a class="go" href="https://arxiv.org/abs/2211.17192" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2211.17192</span>
+  </section>
+
+  <section class="item" id="10">
+    <h3><span class="n">10</span>Efficient Memory Management for LLM Serving with PagedAttention</h3>
+    <p>Serving many users cheaply means batching many requests together, and the limit is KV cache memory: it is large for every request, and it grows and shrinks as generation goes. Managed naively, much of it is lost to fragmentation and duplication. PagedAttention manages it the way an operating system pages virtual memory.</p>
+    <p>vLLM, built on it, wastes almost no KV cache memory, shares it within and across requests, and delivers <span class="figure">2x to 4x the throughput</span> of systems such as FasterTransformer and Orca at the same latency. More requests per GPU is what lets a token get cheaper.</p>
+    <a class="go" href="https://arxiv.org/abs/2309.06180" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2309.06180</span>
+  </section>
+
+  <div class="takeaway">
+    <p><strong>Read 1 and 5 together.</strong> One shows the same sentence can cost many times more depending on the language and the tokenizer. The other shows the same query can cost far less depending on which model answers it. Both move your bill before the price per token even comes into it.</p>
+  </div>
+
+  <div class="cta">
+    <p>We cover inference cost, routing and caching in our live cohort, <strong>Building AI Agents for Enterprise</strong>.</p>
+    <a class="btn" href="/">See the course</a><a class="btn ghost" href="/webinars">Upcoming webinars</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Beyond Vectors · Figures are quoted from each paper's abstract. · <a href="/reading-list/">More reading lists</a></div></footer>
+</body>
+</html>
