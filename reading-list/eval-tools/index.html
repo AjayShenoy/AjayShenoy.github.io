@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluating LLM apps: 10 open-source repos | Beyond Vectors</title>
+  <meta name="description" content="Ten open-source repos for evaluating LLM apps: unit-test style metrics, RAG and agent evals, red-teaming scanners, and the benchmark harnesses behind model leaderboards." />
+  <link rel="canonical" href="https://beyondvectors.com/reading-list/eval-tools" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beyondvectors.com/reading-list/eval-tools" />
+  <meta property="og:title" content="Evaluating LLM apps: 10 open-source repos" />
+  <meta property="og:description" content="Unit-test style metrics, RAG and agent evals, red-teaming scanners and benchmark harnesses: ten open-source eval repos, each in a paragraph." />
+  <meta property="og:image" content="https://beyondvectors.com/og-image.jpg" />
+  <meta property="og:site_name" content="Beyond Vectors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/reading-list/style.css" />
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="/"><img src="/logo.jpeg" alt="Beyond Vectors" /></a>
+  <nav><a href="/reading-list/">Reading lists</a><a href="/webinars">Webinars</a></nav>
+</div></div>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker">Reading list · LLM evaluation</p>
+    <h1>10 open-source repos for evaluating LLM apps</h1>
+    <p class="lede">An LLM app can pass every demo and still break on the first real user: a retriever that returns the wrong passage, an agent that calls the right tool with the wrong argument, a prompt that leaks its instructions. Evals are how you find that before release. These ten open-source repos cover the main kinds, from unit-test style metrics for your own app to the harnesses that benchmark the model underneath.</p>
+    <nav class="toc" aria-label="Repos in this list">
+      <ol>
+        <li><a href="#1">DeepEval</a></li>
+        <li><a href="#2">Ragas</a></li>
+        <li><a href="#3">TruLens</a></li>
+        <li><a href="#4">autoevals</a></li>
+        <li><a href="#5">Inspect AI</a></li>
+        <li><a href="#6">agentevals</a></li>
+        <li><a href="#7">garak</a></li>
+        <li><a href="#8">Giskard</a></li>
+        <li><a href="#9">lm-evaluation-harness</a></li>
+        <li><a href="#10">Lighteval</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2 class="group">Unit-test your app</h2>
+
+  <section class="item" id="1">
+    <h3><span class="n">1</span>DeepEval</h3>
+    <p>An open-source framework that the README describes as similar to Pytest but specialised for unit-testing LLM apps. You write test cases, attach metrics and run them in CI. The metric list is long: G-Eval for any custom criterion, DAG for deterministic judge graphs, RAG metrics such as faithfulness and contextual precision and recall, agent metrics such as task completion and tool correctness (were the right tools called with the right arguments), and multi-turn metrics for chatbots.</p>
+    <p>Every metric comes with an explanation and can be powered by any LLM you choose, or by statistical and NLP methods that run locally. It can also generate single- and multi-turn synthetic datasets when you have no test cases yet.</p>
+    <a class="go" href="https://github.com/confident-ai/deepeval" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 20.3k ⭐</span>
+  </section>
+
+  <section class="item" id="2">
+    <h3><span class="n">2</span>Ragas</h3>
+    <p>A toolkit for evaluating and improving LLM applications with objective metrics, both LLM-based and traditional. The quickest start is a template: one command (ragas quickstart rag_eval) creates a complete RAG evaluation project you can adapt.</p>
+    <p>Its other strength is test data. If you do not have a test dataset yet, Ragas generates one covering a range of scenarios, which the README calls production-aligned test set generation. It integrates with LangChain and major observability tools, and you can define your own metrics, such as a pass/fail judge with your own prompt. The repository moved from explodinggradients/ragas to vibrantlabsai/ragas.</p>
+    <a class="go" href="https://github.com/vibrantlabsai/ragas" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 16.6k ⭐</span>
+  </section>
+
+  <section class="item" id="3">
+    <h3><span class="n">3</span>TruLens</h3>
+    <p>TruLens instruments any app with a decorator, records latency, inputs, outputs, tokens and cost for every step, and scores those steps with LLM judges that explain their scores. Tracing is OpenTelemetry-native, and evaluations run either as traces arrive or over a dataset afterwards. Its core concepts include the RAG Triad for retrieval apps, and honest, harmless and helpful evals.</p>
+    <p>The README reports how well its judges agree with human labels. Its agent judge caught <span class="figure">267 of 281</span> human-annotated agent errors on the TRAIL/GAIA benchmark, against 55% for a baseline trace judge. These are figures the project reports for itself. Use it to compare app versions on quality, latency and cost together.</p>
+    <a class="go" href="https://github.com/truera/trulens" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 3.7k ⭐</span>
+  </section>
+
+  <section class="item" id="4">
+    <h3><span class="n">4</span>autoevals</h3>
+    <p>A library from the Braintrust team that bundles automatic evaluation methods behind one interface: LLM-as-a-judge (factuality, closed QA, summarisation, SQL, security and more), RAG scorers (context precision, recall and relevancy, faithfulness, answer relevancy and correctness), embedding similarity, and heuristics such as exact match and Levenshtein distance. Every scorer takes the same input, output and expected values, so you can swap one for another.</p>
+    <p>The README is honest that the methods are not novel; many are adapted from OpenAI's evals project. The point is practical: scores normalised between 0 and 1, and judge outputs you can debug one example at a time, tweaking the prompt as you go. Available in Python and TypeScript.</p>
+    <a class="go" href="https://github.com/braintrustdata/autoevals" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 1.1k ⭐</span>
+  </section>
+
+  <h2 class="group">Agents and tool calls</h2>
+
+  <section class="item" id="5">
+    <h3><span class="n">5</span>Inspect AI</h3>
+    <p>A framework for large language model evaluations created by the UK AI Security Institute. It provides built-in components for prompt engineering, tool usage, multi-turn dialogue and model-graded evaluations, and other Python packages can extend it with new elicitation and scoring techniques.</p>
+    <p>It also ships a collection of over 200 pre-built evaluations ready to run on any model, which makes it useful both for testing your own agent and for re-running published evals. Lighteval (item 10) now uses Inspect as its preferred backend. Reach for it when your eval needs tools, multi-step tasks or careful scoring rather than a single prompt and answer.</p>
+    <a class="go" href="https://github.com/UKGovernmentBEIS/inspect_ai" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 3.6k ⭐</span>
+  </section>
+
+  <section class="item" id="6">
+    <h3><span class="n">6</span>agentevals</h3>
+    <p>Evaluators from LangChain focused on an agent's trajectory: the intermediate steps it takes, not only its final answer. A trajectory match evaluator compares your agent's tool calls with a reference trajectory in one of four modes: strict (same calls, same order), unordered (same calls, any order), subset or superset. A separate setting controls how tool arguments are compared.</p>
+    <p>When there is no single correct path, a trajectory LLM-as-judge grades the steps instead, and graph evaluators handle frameworks like LangGraph that model agents as graphs. It accepts OpenAI-style message lists, so it is not tied to LangChain. A good way to turn "the agent should look up the policy before answering" into a test.</p>
+    <a class="go" href="https://github.com/langchain-ai/agentevals" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 772 ⭐</span>
+  </section>
+
+  <h2 class="group">Attack it before users do</h2>
+
+  <section class="item" id="7">
+    <h3><span class="n">7</span>garak</h3>
+    <p>NVIDIA's Generative AI Red-teaming and Assessment Kit checks whether an LLM-backed application can be made to fail in ways you don't want. It has <span class="figure">more than 190 probes</span> covering hallucination, data leakage, prompt injection, misinformation, toxicity, jailbreaks and other weaknesses, and works on anything from a bare model to a full application with guardrails and tools.</p>
+    <p>The design is modular: generators connect to the system under test, probes send prompts designed to make it fail, detectors check each response, and evaluators score the results. The README says that if you know nmap or Metasploit, garak does somewhat similar things. By default it runs every active probe, so scope it to the ones that matter for your app.</p>
+    <a class="go" href="https://github.com/NVIDIA/garak" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 10.5k ⭐</span>
+  </section>
+
+  <section class="item" id="8">
+    <h3><span class="n">8</span>Giskard</h3>
+    <p>An open-source Python library for testing and evaluating agentic systems. Version 3 is a fresh rewrite for dynamic, multi-turn testing of agents, split into focused packages: giskard-checks for scenario-based evals (string matching, semantic similarity and LLM-as-judge checks such as groundedness), and giskard-scan for vulnerability scans covering prompt injection, jailbreaks and harmful content, plus RAG and knowledge-base quality evaluation.</p>
+    <p>Things to know: v3 requires Python 3.12 or later, v2 is still available but no longer actively maintained, and it sends optional aggregated analytics (no prompts or outputs) unless you opt out with DO_NOT_TRACK. The repository is now Giskard-AI/giskard-oss.</p>
+    <a class="go" href="https://github.com/Giskard-AI/giskard-oss" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 6k ⭐</span>
+  </section>
+
+  <h2 class="group">Benchmark the model underneath</h2>
+
+  <section class="item" id="9">
+    <h3><span class="n">9</span>lm-evaluation-harness</h3>
+    <p>EleutherAI's framework for testing language models on a large number of evaluation tasks: over 60 standard academic benchmarks with hundreds of subtasks and variants. It runs Hugging Face models, vLLM and commercial APIs, and evaluates with publicly available prompts so results are reproducible and comparable between papers.</p>
+    <p>It is the backend for Hugging Face's Open LLM Leaderboard and has been used in hundreds of papers. Use it when choosing or fine-tuning a model. It tells you about the model, not about your prompts, retrieval or tools.</p>
+    <a class="go" href="https://github.com/EleutherAI/lm-evaluation-harness" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 14.7k ⭐</span>
+  </section>
+
+  <section class="item" id="10">
+    <h3><span class="n">10</span>Lighteval</h3>
+    <p>Hugging Face's toolkit for evaluating LLMs across backends, whether the model is served somewhere or already loaded in memory. It supports <span class="figure">1000+ evaluation tasks</span> across domains and languages, from MMLU and GSM8K to IFEval and long-context tests, and you can add custom tasks and metrics.</p>
+    <p>It saves detailed, sample-by-sample results, so you can see which questions a model got wrong instead of a single number. It runs on Accelerate, vLLM, SGLang, Nanotron, inference endpoints or any API through LiteLLM, with Inspect AI (item 5) as the preferred backend. Like item 9, it measures the model, not your application.</p>
+    <a class="go" href="https://github.com/huggingface/lighteval" rel="noopener" target="_blank">Open the repo</a> <span class="src">GitHub · 2.6k ⭐</span>
+  </section>
+
+  <div class="takeaway">
+    <p><strong>Read 9 and 10 last.</strong> They benchmark the model, which matters when you choose or fine-tune one. Items 1 to 8 test your app: your prompts, your retrieval, your tool calls and what an attacker can make it do. That is where your golden dataset lives, and it is what your users actually meet. A leaderboard score won't catch a broken retriever.</p>
+  </div>
+
+  <div class="cta">
+    <p>We cover building a golden dataset, synthetic data, error analysis, LLM as a judge, faithfulness and other RAG evals, and tool-calling evals in our live cohort, <strong>Building AI Agents for Enterprise</strong>.</p>
+    <a class="btn" href="/">See the course</a><a class="btn ghost" href="/webinars">Upcoming webinars</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Beyond Vectors · Star counts fetched on 18 Dec 2026; descriptions from each project's README. · <a href="/reading-list/">More reading lists</a></div></footer>
+</body>
+</html>
