@@ -157,7 +157,7 @@
 
     /* Hero */
     .cohort-banner { margin-top: 48px; padding: 10px 0; }
-    .hero { padding: 16px 0 48px; }
+    .hero { padding: 16px 0 16px; }
     .hero-copy > * + * { margin-top: 20px; }
     .hero-copy .lead { font-size: 1.2rem; color: var(--ink-2); max-width: 46ch; }
     .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -215,7 +215,7 @@
     }
 
     /* Logo band */
-    .logos { border-top: 1px solid var(--line); padding: 40px 0 56px; }
+    .logos { border-top: 1px solid var(--line); padding: 24px 0 32px; }
     .logos .wrap { display: flex; align-items: center; gap: 20px 40px; flex-wrap: wrap; }
     .logos .label { font-size: 0.85rem; color: var(--ink-3); flex-shrink: 0; }
     .logos ul { display: flex; align-items: center; gap: 36px; list-style: none; flex-wrap: wrap; }
@@ -223,9 +223,9 @@
     .logos img:hover { filter: none; }
 
     /* Sections */
-    .section { padding: 56px 0; }
+    .section { padding: 28px 0; }
     .section + .section { border-top: 1px solid var(--line); }
-    .section-head { margin-bottom: 36px; }
+    .section-head { margin-bottom: 18px; }
     .section-head p { margin-top: 10px; color: var(--ink-2); }
 
     /* Audience */
@@ -240,6 +240,7 @@
       display: grid; grid-template-columns: 88px minmax(0, 1fr);
       gap: 8px 24px; padding: 24px 0; border-bottom: 1px solid var(--line);
     }
+    .week:last-child { border-bottom: 0; padding-bottom: 0; } /* the next section draws the line */
     .week .num { font-size: 0.85rem; font-weight: 600; color: var(--ink-3); padding-top: 3px; }
     .week h3 { margin-bottom: 6px; }
     .week .desc { font-size: 0.95rem; color: var(--ink-2); margin-bottom: 12px; }
@@ -290,7 +291,7 @@
     .btn-tint:hover { background: #dbe2f8; border-color: #dbe2f8; color: var(--accent-ink); }
 
     /* Closing CTA */
-    .close { background: var(--band); border-top: 1px solid var(--line); padding: 64px 0; }
+    .close { background: var(--band); border-top: 1px solid var(--line); padding: 40px 0; }
     .close .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     .close p { color: var(--ink-2); margin-top: 6px; }
     .close .actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -338,13 +339,12 @@
       .week .classes { margin-top: 6px; }
       .people { grid-template-columns: 1fr; gap: 32px; }
       .audience li { grid-template-columns: 1fr; }
-      .section { padding: 56px 0; }
     }
     @media (max-width: 640px) {
       /* keep one in-page anchor beside Enroll */
       nav ul li:not(:first-child) { display: none; }
       nav .wrap { gap: 12px; }
-      .hero { padding: 12px 0 28px; }
+      .hero { padding: 12px 0 16px; }
       .cohort-banner { margin-top: 20px; padding: 8px 0; }
       .hero-copy .lead { font-size: 1.05rem; }
       .hero-copy .hero-actions { display: none; } /* card below and the bottom bar carry both actions */
