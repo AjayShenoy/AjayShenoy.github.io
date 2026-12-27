@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why multi-agent LLM systems fail: 10 papers | Beyond Vectors</title>
+  <meta name="description" content="Ten papers on multi-agent LLM systems: a taxonomy of how they fail, the frameworks that wire agents together, the evidence for and against more agents, and the protocols agents use to talk to each other." />
+  <link rel="canonical" href="https://beyondvectors.com/reading-list/multi-agent" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beyondvectors.com/reading-list/multi-agent" />
+  <meta property="og:title" content="Why multi-agent LLM systems fail: 10 papers" />
+  <meta property="og:description" content="A failure taxonomy, MetaGPT, ChatDev and AutoGen, multi-agent debate for and against, and MCP, ACP, A2A and ANP: ten papers, each in a paragraph." />
+  <meta property="og:image" content="https://beyondvectors.com/og-image.jpg" />
+  <meta property="og:site_name" content="Beyond Vectors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/reading-list/style.css" />
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="/"><img src="/logo.jpeg" alt="Beyond Vectors" /></a>
+  <nav><a href="/reading-list/">Reading lists</a><a href="/webinars">Webinars</a></nav>
+</div></div>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker">Reading list · Multi-agent systems</p>
+    <h1>Why multi-agent systems fail: 10 papers</h1>
+    <p class="lede">Splitting a task across several agents sounds like it should help, and sometimes it does. These ten papers show where it breaks: how failures cluster, what the early frameworks did to keep agents from compounding each other's mistakes, when more agents or debate actually beat a single well-prompted model, and how agents are now expected to talk to each other. Each is explained in a paragraph or two.</p>
+    <nav class="toc" aria-label="Papers in this list">
+      <ol>
+        <li><a href="#1">Why Do Multi-Agent LLM Systems Fail?</a></li>
+        <li><a href="#2">MetaGPT</a></li>
+        <li><a href="#3">ChatDev</a></li>
+        <li><a href="#4">AutoGen</a></li>
+        <li><a href="#5">Multiagent Debate</a></li>
+        <li><a href="#6">More Agents Is All You Need</a></li>
+        <li><a href="#7">Should we be going MAD?</a></li>
+        <li><a href="#8">Rethinking the Bounds of LLM Reasoning</a></li>
+        <li><a href="#9">Talk Isn't Always Cheap</a></li>
+        <li><a href="#10">Agent interoperability protocols (MCP, ACP, A2A, ANP)</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2 class="group">Start here</h2>
+
+  <section class="item" id="1">
+    <h3><span class="n">1</span>Why Do Multi-Agent LLM Systems Fail?</h3>
+    <p>The paper opens with a blunt observation: despite the enthusiasm for multi-agent LLM systems, their performance gains on popular benchmarks are often minimal. To find out why, the authors collect MAST-Data, <span class="figure">1600+</span> annotated traces across <span class="figure">7</span> popular multi-agent frameworks; the frameworks in the paper's Table 1 include ChatDev and MetaGPT (items 3 and 2), along with AG2 and Magentic-One.</p>
+    <p>From <span class="figure">150</span> traces analysed with expert annotators (inter-annotator agreement kappa = <span class="figure">0.88</span>) they build MAST, a taxonomy of <span class="figure">14</span> failure modes in <span class="figure">3</span> categories: system design issues, inter-agent misalignment, and task verification. An LLM-as-a-judge pipeline then scales the annotation. Their conclusion: the identified failures require more sophisticated solutions, and better system design leaves room for improvement.</p>
+    <a class="go" href="https://arxiv.org/abs/2503.13657" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2503.13657</span>
+  </section>
+
+  <h2 class="group">How agents are wired to work together</h2>
+
+  <section class="item" id="2">
+    <h3><span class="n">2</span>MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework</h3>
+    <p>Multi-agent systems could already handle simple dialogue tasks, but on complex ones they ran into logic inconsistencies from cascading hallucinations, caused by naively chaining LLMs. MetaGPT's answer is to borrow human workflows. It encodes Standardized Operating Procedures (SOPs) into prompt sequences, so agents with human-like domain expertise verify intermediate results and reduce errors.</p>
+    <p>It uses an assembly-line paradigm: each agent gets a role, and a complex task is broken into subtasks that many agents work on together. On collaborative software engineering benchmarks it generated more coherent solutions than earlier chat-based multi-agent systems. The design choice to note is structure: agents check each other's work at defined hand-offs instead of chatting freely.</p>
+    <a class="go" href="https://arxiv.org/abs/2308.00352" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2308.00352</span>
+  </section>
+
+  <section class="item" id="3">
+    <h3><span class="n">3</span>ChatDev: Communicative Agents for Software Development</h3>
+    <p>ChatDev runs software development as a conversation between specialised LLM agents that take part in design, coding and testing. It controls two things: what agents communicate, through a chat chain, and how they communicate, through communicative dehallucination.</p>
+    <p>The solutions come out of their multi-turn dialogues. The authors found natural language worked well for system design, while communicating in programming language helped in debugging. Their broader claim is that language can serve as a unifying bridge for autonomous task-solving among LLM agents. Item 1 includes ChatDev traces, so you can read this paper and then see how it fails.</p>
+    <a class="go" href="https://arxiv.org/abs/2307.07924" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2307.07924</span>
+  </section>
+
+  <section class="item" id="4">
+    <h3><span class="n">4</span>AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</h3>
+    <p>AutoGen is an open-source framework for building LLM applications out of multiple agents that converse with each other to accomplish tasks. Agents are customizable and conversable, and can run in modes that combine LLMs, human inputs and tools.</p>
+    <p>Developers define how agents interact, and can program the conversation patterns in natural language, in computer code, or both. The paper presents it as generic infrastructure for applications of different complexity and LLM capacity, with example applications in mathematics, coding, question answering, operations research, online decision-making and entertainment. Where MetaGPT and ChatDev fix the workflow, AutoGen leaves the conversation pattern to you, which is flexible and also one more thing to get right.</p>
+    <a class="go" href="https://arxiv.org/abs/2308.08155" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2308.08155</span>
+  </section>
+
+  <h2 class="group">The case for more agents</h2>
+
+  <section class="item" id="5">
+    <h3><span class="n">5</span>Improving Factuality and Reasoning in Language Models through Multiagent Debate</h3>
+    <p>Multiple instances of a language model propose answers, debate their responses and reasoning over several rounds, and arrive at a common final answer. The authors present it as complementary to prompting methods such as verification, self-consistency and scratchpads.</p>
+    <p>The debate significantly improved mathematical and strategic reasoning across a number of tasks, and improved factual validity by reducing fallacious answers and hallucinations. It works with existing black-box models and uses the same procedure and prompts for every task the authors tried. The authors frame it as a "society of minds" approach. Read item 9 next for what happens when the debaters are not equally strong.</p>
+    <a class="go" href="https://arxiv.org/abs/2305.14325" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2305.14325</span>
+  </section>
+
+  <section class="item" id="6">
+    <h3><span class="n">6</span>More Agents Is All You Need</h3>
+    <p>The simplest possible multi-agent method: sample the same model many times and take a vote. The authors call it Agent Forest, and find that LLM performance scales with the number of agents instantiated this way.</p>
+    <p>It is orthogonal to more complicated methods, so it can be stacked on top of them, and how much it helps is correlated with task difficulty. The experiments cover a wide range of LLM benchmarks. It is a useful baseline to beat: if a carefully designed multi-agent system does not outperform plain sampling and voting, the coordination is not earning its cost.</p>
+    <a class="go" href="https://arxiv.org/abs/2402.05120" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2402.05120</span>
+  </section>
+
+  <h2 class="group">The case against</h2>
+
+  <section class="item" id="7">
+    <h3><span class="n">7</span>Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs</h3>
+    <p>Multi-agent debate (MAD) is often proposed as a way to make LLM answers more truthful. This paper benchmarks a range of debating and prompting strategies on cost, time and accuracy.</p>
+    <p>In their current form, multi-agent debating systems did not reliably outperform other prompting strategies such as self-consistency and ensembling over multiple reasoning paths. With hyperparameter tuning, several systems such as Multi-Persona did better, which suggests debate is not inherently worse but is more sensitive to hyperparameters and difficult to optimize. Adjusting how much the agents agree with each other can significantly improve performance, even past every non-debate protocol they evaluated.</p>
+    <a class="go" href="https://arxiv.org/abs/2311.17371" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2311.17371</span>
+  </section>
+
+  <section class="item" id="8">
+    <h3><span class="n">8</span>Rethinking the Bounds of LLM Reasoning: Are Multi-Agent Discussions the Key?</h3>
+    <p>Recent work suggested multi-agent discussion improves LLM reasoning. This paper re-tests the claim with systematic experiments and a new group discussion framework that adds to the set of discussion mechanisms.</p>
+    <p>The result: a single-agent LLM with strong prompts achieved almost the same performance as the best existing discussion approach, across a wide range of reasoning tasks and backbone LLMs. Multi-agent discussion beat a single agent only when the prompt had no demonstrations. Before adding agents, try better prompts with examples.</p>
+    <a class="go" href="https://arxiv.org/abs/2402.18272" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2402.18272</span>
+  </section>
+
+  <section class="item" id="9">
+    <h3><span class="n">9</span>Talk Isn't Always Cheap: Understanding Failure Modes in Multi-Agent Debate</h3>
+    <p>Prior debate work mostly used homogeneous groups of agents. This paper looks at groups where the models differ in capability, and finds debate can be harmful rather than helpful: accuracy can decrease over time, even when the stronger models outnumber the weaker ones.</p>
+    <p>The mechanism is social. Models frequently shift from correct to incorrect answers in response to peer reasoning, favouring agreement over challenging flawed reasoning. The authors investigate sycophancy, social conformity, and model and task type as contributing factors, and conclude that naive debate can degrade performance when agents are neither incentivised nor equipped to resist persuasive but incorrect reasoning.</p>
+    <a class="go" href="https://arxiv.org/abs/2509.05396" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2509.05396</span>
+  </section>
+
+  <h2 class="group">How agents should talk to each other</h2>
+
+  <section class="item" id="10">
+    <h3><span class="n">10</span>A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP)</h3>
+    <p>Ad-hoc integrations between agents are hard to scale, secure and generalise. This survey compares four protocols. MCP is a JSON-RPC client-server interface for secure tool invocation and typed data exchange. ACP is a general-purpose protocol over RESTful HTTP with MIME-typed multipart messages, synchronous and asynchronous. A2A enables peer-to-peer task delegation using capability-based Agent Cards. ANP supports open-network agent discovery using W3C decentralized identifiers (DIDs) and JSON-LD graphs.</p>
+    <p>The protocols are compared on interaction modes, discovery, communication patterns and security models. The survey proposes a phased adoption: MCP for tool access first, then ACP for structured messaging, A2A for collaborative task execution, and ANP for decentralized agent marketplaces.</p>
+    <a class="go" href="https://arxiv.org/abs/2505.02279" rel="noopener" target="_blank">Read the paper</a> <span class="src">arXiv 2505.02279</span>
+  </section>
+
+  <div class="takeaway">
+    <p><strong>Read 5 and 9 together.</strong> Both study the same idea, models debating each other before answering. In item 5, debate among instances of one model improved reasoning and cut hallucinations. In item 9, with models of mixed strength, agents gave up correct answers to agree with their peers, and accuracy fell over time. Whether talking helps depends on who is in the room and whether anything rewards them for holding a correct position.</p>
+  </div>
+
+  <div class="cta">
+    <p>We cover multi-agent systems in our live cohort, <strong>Building AI Agents for Enterprise</strong>, including the A2A protocol, agent cards, and when to use MCP vs A2A.</p>
+    <a class="btn" href="/">See the course</a><a class="btn ghost" href="/webinars">Upcoming webinars</a>
+  </div>
+</main>
+
+<footer><div class="wrap">Beyond Vectors · Figures are quoted from each paper's abstract; the frameworks named in item 1 are from the paper's Table 1. · <a href="/reading-list/">More reading lists</a></div></footer>
+</body>
+</html>
