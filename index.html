@@ -8,7 +8,7 @@
   <!-- SEO -->
   <meta name="description" content="A 6-week live online course on building AI agents for enterprise. Learn to Design, Develop and Deploy production-grade agent systems. Starts 13th February, 2027." />
   <meta name="keywords" content="AI agents course, enterprise AI, LLM, RAG, LangChain, Langgraph, MCP, generative AI, online course, India, Beyond Vectors" />
-  <meta name="author" content="Ajay Shenoy, Abhijith Neerkaje" />
+  <meta name="author" content="Ajay Shenoy" />
   <link rel="canonical" href="https://beyondvectors.com" />
 
   <!-- Open Graph (LinkedIn, Facebook, WhatsApp) -->
@@ -51,8 +51,7 @@
       "url": "https://beyondvectors.com/agenticai/buy.html"
     },
     "instructor": [
-      { "@type": "Person", "name": "Ajay Shenoy" },
-      { "@type": "Person", "name": "Abhijith Neerkaje" }
+      { "@type": "Person", "name": "Ajay Shenoy" }
     ]
   }
   </script>
@@ -85,6 +84,8 @@
     }
 
     html { scroll-behavior: smooth; }
+    /* Shown at 80% on laptops and desktops; phones keep full size so text stays readable */
+    @media (min-width: 881px) { html { zoom: 0.8; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     body {
@@ -253,7 +254,8 @@
     .week .tools b { font-weight: 600; color: var(--ink-2); }
 
     /* Instructors */
-    .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+    .people { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .person { max-width: 72ch; }
     .person h3 { font-size: 1.45rem; display: flex; align-items: center; gap: 8px; }
     .person h3 a { display: inline-flex; color: var(--ink-3); }
     .person h3 a:hover { color: var(--accent); }
@@ -375,7 +377,7 @@
       <ul>
         <li><a href="#curriculum">Curriculum</a></li>
         <li><a href="#who">Who it's for</a></li>
-        <li><a href="#instructors">Instructors</a></li>
+        <li><a href="#instructors">Instructor</a></li>
         <li><a href="#testimonials">Testimonials</a></li>
       </ul>
       <a class="btn btn-primary" href="agenticai/buy.html">Enroll now</a>
@@ -400,7 +402,7 @@
   <div class="wrap">
     <div class="hero-copy">
       <h1>Building AI Agents for Enterprise</h1>
-      <p class="lead">A 6-week, live online program covering Design → Develop → Deploy for real-world AI agent systems. Taught on weekends by two practitioners.</p>
+      <p class="lead">A 6-week, live online program covering Design → Develop → Deploy for real-world AI agent systems. Taught on weekends by Ajay Shenoy.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="agenticai/buy.html">Enroll now</a>
         <a class="coupon-ring" href="agenticai/discount.html">Get a discount coupon</a>
@@ -410,8 +412,8 @@
         <li>The course ends on 21st March, 2027.</li>
         <li>Hands-on: you build one Agentic AI solution to a business problem through the course, in Python.</li>
         <li>Design → Develop → Deploy, including the trade-offs in model selection and pipeline design.</li>
-        <li>1:1 sessions with the instructors.</li>
-        <li>Two doubt-clearing sessions a week with the instructors.</li>
+        <li>1:1 sessions with the instructor.</li>
+        <li>Two doubt-clearing sessions a week with the instructor.</li>
         <li>Lifetime access to all class recordings and the learner community.</li>
       </ul>
     </div>
@@ -600,16 +602,9 @@
 <section class="section" id="instructors">
   <div class="wrap">
     <div class="section-head">
-      <h2>Instructors</h2>
+      <h2>Instructor</h2>
     </div>
     <div class="people">
-      <div class="person">
-        <h3>Abhijith Neerkaje <a href="https://www.linkedin.com/in/abhijithneerkaje/" target="_blank" rel="noopener" aria-label="Abhijith Neerkaje on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452H17.01v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.588V9h3.305v1.561h.046c.461-.873 1.588-1.794 3.268-1.794 3.494 0 4.14 2.299 4.14 5.293v6.392zM5.337 7.433a1.924 1.924 0 1 1 0-3.849 1.924 1.924 0 0 1 0 3.849zm1.653 13.019H3.683V9h3.307v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></h3>
-        <div class="role">Co-founder, Beyond Vectors · Data Science Leader · 20+ years experience</div>
-        <p>Abhijith has spent 20+ years building data science and analytics teams. He most recently headed Data Science and Analytics at Falabella India, where his team built ML-powered search, recommendations, and seller-experience products for the e-commerce platform.</p>
-        <p>Before that he was Senior Director of Data Sciences at Target, driving pricing, supply chain, and merchandising decisions through advanced analytics.</p>
-        <p>B.E. from PESIT · M.Tech from IISc · MS from MIT (Tata Fellow, MIT Clean Energy Prize winner, 2013)</p>
-      </div>
       <div class="person">
         <h3>Ajay Shenoy <a href="https://www.linkedin.com/in/bastyajayshenoy/" target="_blank" rel="noopener" aria-label="Ajay Shenoy on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452H17.01v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.588V9h3.305v1.561h.046c.461-.873 1.588-1.794 3.268-1.794 3.494 0 4.14 2.299 4.14 5.293v6.392zM5.337 7.433a1.924 1.924 0 1 1 0-3.849 1.924 1.924 0 0 1 0 3.849zm1.653 13.019H3.683V9h3.307v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></h3>
         <div class="role">Co-founder, Beyond Vectors · AI/ML Consultant &amp; Trainer · 14 years experience</div>
