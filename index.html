@@ -235,18 +235,22 @@
     .audience-note { margin-top: 16px; font-size: 0.95rem; color: var(--ink-2); }
 
     /* Syllabus */
-    .weeks { list-style: none; border-top: 1px solid var(--line); }
-    .week {
-      display: grid; grid-template-columns: 88px minmax(0, 1fr);
-      gap: 8px 24px; padding: 24px 0; border-bottom: 1px solid var(--line);
-    }
-    .week:last-child { border-bottom: 0; padding-bottom: 0; } /* the next section draws the line */
-    .week .num { font-size: 0.85rem; font-weight: 600; color: var(--ink-3); padding-top: 3px; }
+    .weeks { list-style: none; display: grid; gap: 20px; }
+    .week { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .week-head { display: flex; align-items: baseline; gap: 14px; padding: 12px 20px; background: var(--band); border-bottom: 1px solid var(--line); }
+    .week-head .num { font-weight: 700; }
+    .week-head .dates { color: var(--ink-3); font-size: 0.95rem; }
+    .week-body { padding: 18px 20px 20px; }
+    /* Calendar tile beside each class */
+    .cal { width: 48px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-align: center; line-height: 1.2; background: var(--paper); box-shadow: 0 1px 2px rgba(21, 33, 61, 0.08); }
+    .cal span { display: block; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 0; }
+    .cal b { display: block; font-size: 1.2rem; font-weight: 800; padding: 4px 0 5px; }
     .week h3 { margin-bottom: 6px; }
     .week .desc { font-size: 0.95rem; color: var(--ink-2); margin-bottom: 12px; }
     .week .classes { list-style: none; font-size: 0.95rem; }
-    .week .classes > li { padding: 10px 0; border-top: 1px solid var(--line-soft); }
-    .week .classes > li > strong { display: block; margin-bottom: 4px; }
+    .week .classes > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 16px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line-soft); }
+    .week .classes strong { display: block; }
+    .week .when { font-size: 0.82rem; color: var(--ink-3); margin: 1px 0 6px; }
     .week .topics { list-style: disc; padding-left: 20px; color: var(--ink-2); font-size: 0.92rem; }
     .week .topics li { margin: 2px 0; }
     .week .build { font-size: 0.92rem; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); color: var(--ink-2); }
@@ -256,7 +260,8 @@
 
     /* Instructors */
     .people { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
-    .person { max-width: 72ch; }
+    .person { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+    .person .photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; }
     .person h3 { font-size: 1.45rem; display: flex; align-items: center; gap: 8px; }
     .person h3 a { display: inline-flex; color: var(--ink-3); }
     .person h3 a:hover { color: var(--accent); }
@@ -335,12 +340,12 @@
       .rail { order: -1; position: static; margin: 0 0 8px; }
       .main-col .wrap { max-width: var(--max); padding: 0; }
       .mobile-bar { display: flex; }
-      .week { grid-template-columns: 1fr; gap: 8px; }
-      .week .classes { margin-top: 6px; }
-      .people { grid-template-columns: 1fr; gap: 32px; }
+      .week-head { padding: 10px 16px; }
+      .week-body { padding: 14px 16px 16px; }
       .audience li { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
+      .person { grid-template-columns: minmax(0, 1fr); }
       /* keep one in-page anchor beside Enroll */
       nav ul li:not(:first-child) { display: none; }
       nav .wrap { gap: 12px; }
@@ -447,24 +452,28 @@
     </div>
 
     <ol class="weeks">      <li class="week">
-        <div class="num">Week 1</div>
-        <div>
+        <div class="week-head"><span class="num">Week 1</span><span class="dates">Feb 13 – Feb 14</span></div>
+        <div class="week-body">
           <h3>Agentic AI Fundamentals</h3>
           <p class="desc">What agents are and where they fit in the enterprise. We set up the business problem we solve through the course and start with the prompt layer: designing the agent's prompts.</p>
           <ul class="classes">
-            <li><strong>Class 1: Introduction to Agentic AI</strong>
+            <li><time class="cal" datetime="2027-02-13"><span>Feb</span><b>13</b></time>
+              <div><strong>Class 1: Introduction to Agentic AI</strong>
+              <p class="when">Saturday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>What an agent is: an LLM, tools and a decision loop; agents versus workflows and chatbots</li>
                 <li>The enterprise landscape and where agents fit</li>
                 <li>The business problem we solve through the course</li>
-              </ul>
+              </ul></div>
             </li>
-            <li><strong>Class 2: Prompt Engineering and Designing Agents</strong>
+            <li><time class="cal" datetime="2027-02-14"><span>Feb</span><b>14</b></time>
+              <div><strong>Class 2: Prompt Engineering and Designing Agents</strong>
+              <p class="when">Sunday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>The prompt layer: system prompts, structured outputs, few-shot examples</li>
                 <li>Designing the agent's decision loop in LangChain and LangGraph</li>
                 <li>Programmatic prompts with DSPy</li>
-              </ul>
+              </ul></div>
             </li>
           </ul>
           <p class="build"><b>You build:</b> The first version of the agent: a prompt-driven assistant for the business problem.</p>
@@ -472,25 +481,29 @@
         </div>
       </li>
       <li class="week">
-        <div class="num">Week 2</div>
-        <div>
+        <div class="week-head"><span class="num">Week 2</span><span class="dates">Feb 20 – Feb 21</span></div>
+        <div class="week-body">
           <h3>Retrieval Augmented Generation</h3>
           <p class="desc">The RAG layer: embeddings and retrieval that ground the agent in enterprise knowledge, and how to design the retrieval pipeline.</p>
           <ul class="classes">
-            <li><strong>Class 3: Embeddings and RAG</strong>
+            <li><time class="cal" datetime="2027-02-20"><span>Feb</span><b>20</b></time>
+              <div><strong>Class 3: Embeddings and RAG</strong>
+              <p class="when">Saturday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Embeddings with Sentence Transformers, and similarity search</li>
                 <li>Chunking and indexing documents</li>
                 <li>Re-ranking with cross encoders</li>
                 <li>The retrieve-then-generate loop</li>
-              </ul>
+              </ul></div>
             </li>
-            <li><strong>Class 4: RAG Design</strong>
+            <li><time class="cal" datetime="2027-02-21"><span>Feb</span><b>21</b></time>
+              <div><strong>Class 4: RAG Design</strong>
+              <p class="when">Sunday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Chunking strategies and metadata</li>
                 <li>Query rewriting and re-ranking</li>
                 <li>Grounding answers and measuring retrieval quality</li>
-              </ul>
+              </ul></div>
             </li>
           </ul>
           <p class="build"><b>You build:</b> The RAG layer: the agent answers from enterprise documents.</p>
@@ -498,71 +511,83 @@
         </div>
       </li>
       <li class="week">
-        <div class="num">Week 3</div>
-        <div>
+        <div class="week-head"><span class="num">Week 3</span><span class="dates">Feb 27 – Feb 28</span></div>
+        <div class="week-body">
           <h3>Tool Engineering &amp; Memory</h3>
           <p class="desc">The tool-calling and memory layers: external integrations, persistent memory and the Model Context Protocol.</p>
           <ul class="classes">
-            <li><strong>Class 5: Tool Engineering</strong>
+            <li><time class="cal" datetime="2027-02-27"><span>Feb</span><b>27</b></time>
+              <div><strong>Class 5: Tool Engineering</strong>
+              <p class="when">Saturday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Tool schemas and function calling</li>
                 <li>Designing tools agents can call reliably: errors, retries, timeouts</li>
                 <li>Tool-call loops in LangGraph</li>
-              </ul>
+              </ul></div>
             </li>
-            <li><strong>Class 6: Memory in Agents, Model Context Protocol</strong>
+            <li><time class="cal" datetime="2027-02-28"><span>Feb</span><b>28</b></time>
+              <div><strong>Class 6: Memory in Agents, Model Context Protocol</strong>
+              <p class="when">Sunday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Short-term and long-term memory with LangMem and Redis</li>
                 <li>What agents should remember, and for how long</li>
                 <li>Exposing tools and data through MCP</li>
-              </ul>
+              </ul></div>
             </li>
           </ul>
           <p class="build"><b>You build:</b> Tools and memory added to the agent. This completes the build; the remaining weeks productionize it.</p>
           <p class="tools"><b>Tools:</b> MCP, LangMem, Redis</p>
         </div>
       </li>      <li class="week">
-        <div class="num">Week 4</div>
-        <div>
+        <div class="week-head"><span class="num">Week 4</span><span class="dates">Mar 6 – Mar 7</span></div>
+        <div class="week-body">
           <h3>Evaluating Agentic AI Systems</h3>
           <p class="desc">Why evaluating LLM applications is hard: traditional ML and software are deterministic with objective metrics, while LLM systems are subjective and non-deterministic. We build a failure mode taxonomy, compute its statistics, update the pipeline to mitigate the failures, and use this to compare two agentic solutions objectively.</p>
           <ul class="classes">
-            <li><strong>Class 7: Evaluating your Agent</strong>
+            <li><time class="cal" datetime="2027-03-06"><span>Mar</span><b>6</b></time>
+              <div><strong>Class 7: Evaluating your Agent</strong>
+              <p class="when">Saturday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Why LLM evals differ from ML metrics: subjective, non-deterministic outputs</li>
                 <li>Component-wise evaluation: prompt evals, RAG evals, tool-calling evals</li>
                 <li>Building an evaluation dataset for each component</li>
-              </ul>
+              </ul></div>
             </li>
-            <li><strong>Class 8: Error Analysis, LLM as Judge</strong>
+            <li><time class="cal" datetime="2027-03-07"><span>Mar</span><b>7</b></time>
+              <div><strong>Class 8: Error Analysis, LLM as Judge</strong>
+              <p class="when">Sunday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Determining a failure mode taxonomy and computing its statistics</li>
                 <li>Updating the pipeline to mitigate the failure modes</li>
                 <li>Designing an LLM judge and validating it against human labels</li>
-              </ul>
+              </ul></div>
             </li>
           </ul>
           <p class="build"><b>You build:</b> An evaluation harness for the pipeline, and a pipeline updated to fix its top failure modes.</p>
         </div>
       </li>
       <li class="week">
-        <div class="num">Week 5</div>
-        <div>
+        <div class="week-head"><span class="num">Week 5</span><span class="dates">Mar 13 – Mar 14</span></div>
+        <div class="week-body">
           <h3>Agentic RAG &amp; Inference Optimization</h3>
           <p class="desc">Agentic RAG and inference optimization: designing for latency-sensitive versus accuracy-sensitive pipelines, and when to use online judges or offline judges to improve your pipeline.</p>
           <ul class="classes">
-            <li><strong>Class 9: Agentic RAG + Finetuning</strong>
+            <li><time class="cal" datetime="2027-03-13"><span>Mar</span><b>13</b></time>
+              <div><strong>Class 9: Agentic RAG + Finetuning</strong>
+              <p class="when">Saturday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Agentic RAG: the agent decides when and what to retrieve</li>
                 <li>Online judges versus offline judges</li>
-              </ul>
+              </ul></div>
             </li>
-            <li><strong>Class 10: Inference Optimization</strong>
+            <li><time class="cal" datetime="2027-03-14"><span>Mar</span><b>14</b></time>
+              <div><strong>Class 10: Inference Optimization</strong>
+              <p class="when">Sunday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Latency-sensitive versus accuracy-sensitive pipelines</li>
                 <li>Serving with vLLM: batching, caching, quantization</li>
                 <li>Choosing a model per pipeline stage</li>
-              </ul>
+              </ul></div>
             </li>
           </ul>
           <p class="build"><b>You build:</b> A latency-tuned version of the pipeline with agentic retrieval.</p>
@@ -570,24 +595,28 @@
         </div>
       </li>
       <li class="week">
-        <div class="num">Week 6</div>
-        <div>
+        <div class="week-head"><span class="num">Week 6</span><span class="dates">Mar 20 – Mar 21</span></div>
+        <div class="week-body">
           <h3>Production &amp; Multi-Agent Systems</h3>
           <p class="desc">Observability, guardrails, multi-agent systems and deployment: what it takes to run the pipeline in production.</p>
           <ul class="classes">
-            <li><strong>Class 11: Observability and Guardrails</strong>
+            <li><time class="cal" datetime="2027-03-20"><span>Mar</span><b>20</b></time>
+              <div><strong>Class 11: Observability and Guardrails</strong>
+              <p class="when">Saturday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Tracing and monitoring agents in production</li>
                 <li>Input and output guardrails</li>
                 <li>Cost and latency monitoring</li>
-              </ul>
+              </ul></div>
             </li>
-            <li><strong>Class 12: Case Study: Inventory Planner; A2A Protocol, Deployment, Change Management</strong>
+            <li><time class="cal" datetime="2027-03-21"><span>Mar</span><b>21</b></time>
+              <div><strong>Class 12: Case Study: Inventory Planner; A2A Protocol, Deployment, Change Management</strong>
+              <p class="when">Sunday · 8:00 PM – 10:00 PM IST</p>
               <ul class="topics">
                 <li>Case study: an inventory planner built with the course's patterns</li>
                 <li>Multi-agent systems and the A2A protocol</li>
                 <li>Deploying with Docker on Azure Cloud, and rolling out to users</li>
-              </ul>
+              </ul></div>
             </li>
           </ul>
           <p class="build"><b>You build:</b> The pipeline deployed, observed and guarded in production.</p>
@@ -606,12 +635,15 @@
     </div>
     <div class="people">
       <div class="person">
+        <img class="photo" src="_images/ajay-shenoy.jpg" alt="Ajay Shenoy" width="200" height="200" />
+        <div>
         <h3>Ajay Shenoy <a href="https://www.linkedin.com/in/bastyajayshenoy/" target="_blank" rel="noopener" aria-label="Ajay Shenoy on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452H17.01v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.588V9h3.305v1.561h.046c.461-.873 1.588-1.794 3.268-1.794 3.494 0 4.14 2.299 4.14 5.293v6.392zM5.337 7.433a1.924 1.924 0 1 1 0-3.849 1.924 1.924 0 0 1 0 3.849zm1.653 13.019H3.683V9h3.307v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></h3>
         <div class="role">Co-founder, Beyond Vectors · AI/ML Consultant &amp; Trainer · 14 years experience</div>
         <p>Ajay has worked in the AI/ML field at AlphaICs, Target and Harman after doing his PhD at IISc. He has worked on deep learning inference optimization, retail pricing problems, and driver monitoring systems.</p>
         <p>He has published 10 articles in leading venues including IEEE Transactions on Signal Processing.</p>
         <p>In the last 16 years, he has spent time in research labs, startups, and large corporates. He has taught more than 2000 students while at Scaler.</p>
         <p>B.Tech from NITK Surathkal · Ph.D from IISc Bangalore</p>
+        </div>
       </div>
     </div>
   </div>
